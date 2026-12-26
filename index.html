@@ -249,7 +249,7 @@
     <div class="login-error" id="loginError"></div>
     <div class="session-badge">
       <span class="session-dot"></span>
-      <span>Session sécurisée — 8h</span>
+      <span>Session sécurisée - 8h</span>
     </div>
   </div>
 </div>
@@ -315,10 +315,10 @@
         <div class="alert-chip" id="syncStatus"><span class="dot dot-green"></span>Chargement...</div>
       </div>
       <div class="kpi-grid">
-        <div class="kpi-card green"><span class="kpi-icon">👨‍🌾</span><div class="kpi-value kpi-loading" id="kpiUsers">—</div><div class="kpi-label">Agriculteurs</div><div class="kpi-trend trend-up" id="kpiUsersNew"></div></div>
-        <div class="kpi-card amber"><span class="kpi-icon">💰</span><div class="kpi-value kpi-loading" id="kpiRevenue">—</div><div class="kpi-label">Revenus FCFA</div><div class="kpi-trend trend-up" id="kpiRevenueSub"></div></div>
-        <div class="kpi-card blue"><span class="kpi-icon">🌾</span><div class="kpi-value kpi-loading" id="kpiProductions">—</div><div class="kpi-label">Productions</div><div class="kpi-trend trend-neutral" id="kpiProductionsSub"></div></div>
-        <div class="kpi-card red"><span class="kpi-icon">🔍</span><div class="kpi-value kpi-loading" id="kpiDiagnostics">—</div><div class="kpi-label">Diagnostics</div><div class="kpi-trend trend-neutral" id="kpiDiagnosticsSub"></div></div>
+        <div class="kpi-card green"><span class="kpi-icon">👨‍🌾</span><div class="kpi-value kpi-loading" id="kpiUsers">-</div><div class="kpi-label">Agriculteurs</div><div class="kpi-trend trend-up" id="kpiUsersNew"></div></div>
+        <div class="kpi-card amber"><span class="kpi-icon">💰</span><div class="kpi-value kpi-loading" id="kpiRevenue">-</div><div class="kpi-label">Revenus FCFA</div><div class="kpi-trend trend-up" id="kpiRevenueSub"></div></div>
+        <div class="kpi-card blue"><span class="kpi-icon">🌾</span><div class="kpi-value kpi-loading" id="kpiProductions">-</div><div class="kpi-label">Productions</div><div class="kpi-trend trend-neutral" id="kpiProductionsSub"></div></div>
+        <div class="kpi-card red"><span class="kpi-icon">🔍</span><div class="kpi-value kpi-loading" id="kpiDiagnostics">-</div><div class="kpi-label">Diagnostics</div><div class="kpi-trend trend-neutral" id="kpiDiagnosticsSub"></div></div>
       </div>
       <div class="charts-row">
         <div class="chart-card"><div class="chart-title">Revenus mensuels</div><div class="chart-sub">Paiements Mobile Money validés (FCFA)</div><div class="chart-wrap"><canvas id="chartRevenue"></canvas></div></div>
@@ -357,18 +357,18 @@
       </div>
       <div class="notif-panel">
         <div class="panel-title">🔐 Codes de réinitialisation <div style="display:flex;gap:8px;align-items:center"><span class="badge badge-red" id="resetCountBadge">0</span><button class="refresh-btn" onclick="loadResetCodes()" style="padding:5px 10px"><span class="spin" id="resetRefreshIcon">↻</span></button></div></div>
-        <div class="panel-sub">Agriculteurs qui ont demandé une réinitialisation — appelez-les et communiquez leur code</div>
+        <div class="panel-sub">Agriculteurs qui ont demandé une réinitialisation - appelez-les et communiquez leur code</div>
         <table><thead><tr><th>Agriculteur</th><th>Téléphone</th><th>Code à communiquer</th><th>Expire dans</th><th>Action</th></tr></thead><tbody id="resetCodesBody"><tr><td colspan="5" class="td-muted" style="text-align:center;padding:12px">Aucune demande en attente</td></tr></tbody></table>
       </div>
       <div class="users-kpi-grid">
-        <div class="kpi-card green"><span class="kpi-icon">👨‍🌾</span><div class="kpi-value kpi-loading" id="uKpiTotal">—</div><div class="kpi-label">Total inscrits</div><div class="kpi-trend trend-up" id="uKpiTotalSub"></div></div>
-        <div class="kpi-card amber"><span class="kpi-icon">⭐</span><div class="kpi-value kpi-loading" id="uKpiEligible">—</div><div class="kpi-label">Éligibles crédit</div><div class="kpi-trend trend-up" id="uKpiEligibleSub"></div></div>
-        <div class="kpi-card blue"><span class="kpi-icon">📊</span><div class="kpi-value kpi-loading" id="uKpiScoreMoy">—</div><div class="kpi-label">Score moyen</div><div class="kpi-trend trend-neutral" id="uKpiScoreMoySub"></div></div>
-        <div class="kpi-card red"><span class="kpi-icon">📅</span><div class="kpi-value kpi-loading" id="uKpiNew">—</div><div class="kpi-label">Nouveaux ce mois</div><div class="kpi-trend trend-neutral" id="uKpiNewSub"></div></div>
+        <div class="kpi-card green"><span class="kpi-icon">👨‍🌾</span><div class="kpi-value kpi-loading" id="uKpiTotal">-</div><div class="kpi-label">Total inscrits</div><div class="kpi-trend trend-up" id="uKpiTotalSub"></div></div>
+        <div class="kpi-card amber"><span class="kpi-icon">⭐</span><div class="kpi-value kpi-loading" id="uKpiEligible">-</div><div class="kpi-label">Éligibles crédit</div><div class="kpi-trend trend-up" id="uKpiEligibleSub"></div></div>
+        <div class="kpi-card blue"><span class="kpi-icon">📊</span><div class="kpi-value kpi-loading" id="uKpiScoreMoy">-</div><div class="kpi-label">Score moyen</div><div class="kpi-trend trend-neutral" id="uKpiScoreMoySub"></div></div>
+        <div class="kpi-card red"><span class="kpi-icon">📅</span><div class="kpi-value kpi-loading" id="uKpiNew">-</div><div class="kpi-label">Nouveaux ce mois</div><div class="kpi-trend trend-neutral" id="uKpiNewSub"></div></div>
       </div>
       <div class="users-charts-row">
         <div class="chart-card"><div class="chart-title">Inscriptions par mois</div><div class="chart-sub">Croissance des agriculteurs inscrits</div><div class="chart-wrap"><canvas id="chartUserGrowth"></canvas></div></div>
-        <div class="chart-card"><div class="chart-title">Répartition des statuts crédit</div><div class="chart-sub">Score agricole — éligibilité microfinance</div><div class="chart-wrap"><canvas id="chartCreditStatus"></canvas></div></div>
+        <div class="chart-card"><div class="chart-title">Répartition des statuts crédit</div><div class="chart-sub">Score agricole - éligibilité microfinance</div><div class="chart-wrap"><canvas id="chartCreditStatus"></canvas></div></div>
       </div>
       <div class="search-bar">
         <input class="search-input" type="text" id="userSearch" placeholder="🔍  Rechercher par nom ou téléphone..." oninput="filterUsers()"/>
@@ -414,7 +414,7 @@
           <label style="font-size:12px;color:#7A9A7A">Quota d'agriculteurs<br><input type="number" id="orgQuota" class="search-input" style="width:130px;margin-top:4px" value="50"></label>
           <button class="export-btn" onclick="creerOrganisation()">Créer</button>
         </div>
-        <table><thead><tr><th>Organisation</th><th>Type</th><th>Contact</th><th>Quota</th><th>État</th></tr></thead><tbody id="orgTableBody"><tr><td colspan="5" class="td-muted">Chargement...</td></tr></tbody></table>
+        <table><thead><tr><th>Organisation</th><th>Type</th><th>Contact</th><th>Quota</th><th>Licence</th><th>État</th></tr></thead><tbody id="orgTableBody"><tr><td colspan="6" class="td-muted">Chargement...</td></tr></tbody></table>
       </div>
 
       <div class="users-table-card" style="margin-bottom:16px">
@@ -456,10 +456,10 @@
         </div>
       </div>
       <div class="kpi-grid">
-        <div class="kpi-card green"><span class="kpi-icon">🌍</span><div class="kpi-value kpi-loading" id="paKpiHectares">—</div><div class="kpi-label">Hectares suivis</div><div class="kpi-trend trend-up" id="paKpiHectaresSub"></div></div>
-        <div class="kpi-card blue"><span class="kpi-icon">🗺️</span><div class="kpi-value kpi-loading" id="paKpiParcelles">—</div><div class="kpi-label">Parcelles tracées</div><div class="kpi-trend trend-neutral" id="paKpiParcellesSub"></div></div>
-        <div class="kpi-card amber"><span class="kpi-icon">🛰️</span><div class="kpi-value kpi-loading" id="paKpiAnalyses">—</div><div class="kpi-label">Analyses de sol</div><div class="kpi-trend trend-neutral" id="paKpiAnalysesSub"></div></div>
-        <div class="kpi-card red"><span class="kpi-icon">💰</span><div class="kpi-value kpi-loading" id="paKpiPayees">—</div><div class="kpi-label">Analyses payées</div><div class="kpi-trend trend-up" id="paKpiPayeesSub"></div></div>
+        <div class="kpi-card green"><span class="kpi-icon">🌍</span><div class="kpi-value kpi-loading" id="paKpiHectares">-</div><div class="kpi-label">Hectares suivis</div><div class="kpi-trend trend-up" id="paKpiHectaresSub"></div></div>
+        <div class="kpi-card blue"><span class="kpi-icon">🗺️</span><div class="kpi-value kpi-loading" id="paKpiParcelles">-</div><div class="kpi-label">Parcelles tracées</div><div class="kpi-trend trend-neutral" id="paKpiParcellesSub"></div></div>
+        <div class="kpi-card amber"><span class="kpi-icon">🛰️</span><div class="kpi-value kpi-loading" id="paKpiAnalyses">-</div><div class="kpi-label">Analyses de sol</div><div class="kpi-trend trend-neutral" id="paKpiAnalysesSub"></div></div>
+        <div class="kpi-card red"><span class="kpi-icon">💰</span><div class="kpi-value kpi-loading" id="paKpiPayees">-</div><div class="kpi-label">Analyses payées</div><div class="kpi-trend trend-up" id="paKpiPayeesSub"></div></div>
       </div>
       <div class="charts-row">
         <div class="chart-card"><div class="chart-title">Hectares par région</div><div class="chart-sub">Surface cartographiée</div><div class="chart-wrap"><canvas id="chartParcellesRegion"></canvas></div></div>
@@ -499,7 +499,7 @@
         <div style="padding:0 16px 16px;font-size:12px;color:#7A9A7A;line-height:1.6">
           Le correctif s'exécute sur la base de chaque téléphone au démarrage suivant, une seule fois par installation.
           Les productions clôturées ne sont jamais modifiées : ce sont des archives.
-          Renseignez au moins une culture ou un filtre sur l'ancienne valeur — sans quoi la colonne serait écrasée partout.
+          Renseignez au moins une culture ou un filtre sur l'ancienne valeur - sans quoi la colonne serait écrasée partout.
         </div>
       </div>
 
@@ -541,7 +541,7 @@
           <button class="export-btn" onclick="publierDiffusion()">Publier</button>
         </div>
         <div style="padding:0 16px 16px;font-size:12px;color:#7A9A7A;line-height:1.6">
-          La diffusion apparaît dans la cloche de l'accueil, et y reste jusqu'à sa date de retrait — un push manqué n'est donc jamais perdu.
+          La diffusion apparaît dans la cloche de l'accueil, et y reste jusqu'à sa date de retrait - un push manqué n'est donc jamais perdu.
           Le ciblage par région filtre aussi le push ; le ciblage par culture ne s'applique qu'à l'affichage, les cultures suivies ne quittant pas le téléphone.
           Une alerte périmée qui reste affichée décrédibilise les suivantes : renseignez une date de retrait.
         </div>
@@ -565,10 +565,10 @@
         </div>
       </div>
       <div class="kpi-grid">
-        <div class="kpi-card amber"><span class="kpi-icon">⏳</span><div class="kpi-value kpi-loading" id="payKpiAttente">—</div><div class="kpi-label">En attente</div><div class="kpi-trend trend-neutral">à traiter</div></div>
-        <div class="kpi-card green"><span class="kpi-icon">✅</span><div class="kpi-value kpi-loading" id="payKpiValide">—</div><div class="kpi-label">Validés</div><div class="kpi-trend trend-up" id="payKpiEncaisse"></div></div>
-        <div class="kpi-card red"><span class="kpi-icon">❌</span><div class="kpi-value kpi-loading" id="payKpiRejete">—</div><div class="kpi-label">Rejetés</div><div class="kpi-trend trend-neutral">introuvables au relevé</div></div>
-        <div class="kpi-card blue"><span class="kpi-icon">📄</span><div class="kpi-value kpi-loading" id="payKpiAffiches">—</div><div class="kpi-label">Affichés</div><div class="kpi-trend trend-neutral" id="payKpiAffichesSub"></div></div>
+        <div class="kpi-card amber"><span class="kpi-icon">⏳</span><div class="kpi-value kpi-loading" id="payKpiAttente">-</div><div class="kpi-label">En attente</div><div class="kpi-trend trend-neutral">à traiter</div></div>
+        <div class="kpi-card green"><span class="kpi-icon">✅</span><div class="kpi-value kpi-loading" id="payKpiValide">-</div><div class="kpi-label">Validés</div><div class="kpi-trend trend-up" id="payKpiEncaisse"></div></div>
+        <div class="kpi-card red"><span class="kpi-icon">❌</span><div class="kpi-value kpi-loading" id="payKpiRejete">-</div><div class="kpi-label">Rejetés</div><div class="kpi-trend trend-neutral">introuvables au relevé</div></div>
+        <div class="kpi-card blue"><span class="kpi-icon">📄</span><div class="kpi-value kpi-loading" id="payKpiAffiches">-</div><div class="kpi-label">Affichés</div><div class="kpi-trend trend-neutral" id="payKpiAffichesSub"></div></div>
       </div>
       <div class="search-bar">
         <input class="search-input" type="text" id="paySearch" placeholder="🔍  Numéro, nom ou identifiant..." onkeydown="if(event.key==='Enter')loadPaiementsPage()"/>
@@ -607,10 +607,10 @@
       </div>
 
       <div class="kpi-grid">
-        <div class="kpi-card green"><span class="kpi-icon">📚</span><div class="kpi-value kpi-loading" id="pKpiTotal">—</div><div class="kpi-label">Formations</div><div class="kpi-trend trend-neutral" id="pKpiTotalSub"></div></div>
-        <div class="kpi-card amber"><span class="kpi-icon">💰</span><div class="kpi-value kpi-loading" id="pKpiRevenu">—</div><div class="kpi-label">Revenus FCFA</div><div class="kpi-trend trend-up" id="pKpiRevenuSub"></div></div>
-        <div class="kpi-card blue"><span class="kpi-icon">🛒</span><div class="kpi-value kpi-loading" id="pKpiAchats">—</div><div class="kpi-label">Achats</div><div class="kpi-trend trend-neutral" id="pKpiAchatsSub"></div></div>
-        <div class="kpi-card red"><span class="kpi-icon">📈</span><div class="kpi-value kpi-loading" id="pKpiMoyPrix">—</div><div class="kpi-label">Prix moyen</div><div class="kpi-trend trend-neutral" id="pKpiMoyPrixSub"></div></div>
+        <div class="kpi-card green"><span class="kpi-icon">📚</span><div class="kpi-value kpi-loading" id="pKpiTotal">-</div><div class="kpi-label">Formations</div><div class="kpi-trend trend-neutral" id="pKpiTotalSub"></div></div>
+        <div class="kpi-card amber"><span class="kpi-icon">💰</span><div class="kpi-value kpi-loading" id="pKpiRevenu">-</div><div class="kpi-label">Revenus FCFA</div><div class="kpi-trend trend-up" id="pKpiRevenuSub"></div></div>
+        <div class="kpi-card blue"><span class="kpi-icon">🛒</span><div class="kpi-value kpi-loading" id="pKpiAchats">-</div><div class="kpi-label">Achats</div><div class="kpi-trend trend-neutral" id="pKpiAchatsSub"></div></div>
+        <div class="kpi-card red"><span class="kpi-icon">📈</span><div class="kpi-value kpi-loading" id="pKpiMoyPrix">-</div><div class="kpi-label">Prix moyen</div><div class="kpi-trend trend-neutral" id="pKpiMoyPrixSub"></div></div>
       </div>
       <div class="charts-row">
         <div class="chart-card"><div class="chart-title">Ventes par formation</div><div class="chart-sub">Nombre d'achats par titre</div><div class="chart-wrap"><canvas id="chartPdfVentes"></canvas></div></div>
@@ -640,10 +640,10 @@
         </div>
       </div>
       <div class="kpi-grid">
-        <div class="kpi-card green"><span class="kpi-icon">🏪</span><div class="kpi-value kpi-loading" id="bKpiTotal">—</div><div class="kpi-label">Boutiques actives</div><div class="kpi-trend trend-neutral" id="bKpiTotalSub"></div></div>
-        <div class="kpi-card amber"><span class="kpi-icon">⭐</span><div class="kpi-value kpi-loading" id="bKpiVedette">—</div><div class="kpi-label">Vedettes</div><div class="kpi-trend trend-up" id="bKpiVedetteSub"></div></div>
-        <div class="kpi-card blue"><span class="kpi-icon">🏙️</span><div class="kpi-value kpi-loading" id="bKpiVilles">—</div><div class="kpi-label">Villes couvertes</div><div class="kpi-trend trend-neutral" id="bKpiVillesSub"></div></div>
-        <div class="kpi-card red"><span class="kpi-icon">📊</span><div class="kpi-value kpi-loading" id="bKpiNote">—</div><div class="kpi-label">Note moyenne</div><div class="kpi-trend trend-neutral" id="bKpiNoteSub"></div></div>
+        <div class="kpi-card green"><span class="kpi-icon">🏪</span><div class="kpi-value kpi-loading" id="bKpiTotal">-</div><div class="kpi-label">Boutiques actives</div><div class="kpi-trend trend-neutral" id="bKpiTotalSub"></div></div>
+        <div class="kpi-card amber"><span class="kpi-icon">⭐</span><div class="kpi-value kpi-loading" id="bKpiVedette">-</div><div class="kpi-label">Vedettes</div><div class="kpi-trend trend-up" id="bKpiVedetteSub"></div></div>
+        <div class="kpi-card blue"><span class="kpi-icon">🏙️</span><div class="kpi-value kpi-loading" id="bKpiVilles">-</div><div class="kpi-label">Villes couvertes</div><div class="kpi-trend trend-neutral" id="bKpiVillesSub"></div></div>
+        <div class="kpi-card red"><span class="kpi-icon">📊</span><div class="kpi-value kpi-loading" id="bKpiNote">-</div><div class="kpi-label">Note moyenne</div><div class="kpi-trend trend-neutral" id="bKpiNoteSub"></div></div>
       </div>
       <div class="charts-row">
         <div class="chart-card"><div class="chart-title">Boutiques par ville</div><div class="chart-sub">Répartition géographique</div><div class="chart-wrap"><canvas id="chartBoutiquesVilles"></canvas></div></div>
@@ -677,10 +677,10 @@
         </div>
       </div>
       <div class="users-kpi-grid">
-        <div class="kpi-card green"><span class="kpi-icon">👷</span><div class="kpi-value kpi-loading" id="wKpiTotal">—</div><div class="kpi-label">Total ouvriers</div><div class="kpi-trend trend-neutral" id="wKpiTotalSub"></div></div>
-        <div class="kpi-card amber"><span class="kpi-icon">✅</span><div class="kpi-value kpi-loading" id="wKpiDispos">—</div><div class="kpi-label">Disponibles</div><div class="kpi-trend trend-neutral" id="wKpiDisposSub"></div></div>
-        <div class="kpi-card blue"><span class="kpi-icon">🏙️</span><div class="kpi-value kpi-loading" id="wKpiVilles">—</div><div class="kpi-label">Villes</div><div class="kpi-trend trend-neutral" id="wKpiVillesSub"></div></div>
-        <div class="kpi-card red"><span class="kpi-icon">🌾</span><div class="kpi-value kpi-loading" id="wKpiDomaines">—</div><div class="kpi-label">Domaines</div><div class="kpi-trend trend-neutral" id="wKpiDomainesSub"></div></div>
+        <div class="kpi-card green"><span class="kpi-icon">👷</span><div class="kpi-value kpi-loading" id="wKpiTotal">-</div><div class="kpi-label">Total ouvriers</div><div class="kpi-trend trend-neutral" id="wKpiTotalSub"></div></div>
+        <div class="kpi-card amber"><span class="kpi-icon">✅</span><div class="kpi-value kpi-loading" id="wKpiDispos">-</div><div class="kpi-label">Disponibles</div><div class="kpi-trend trend-neutral" id="wKpiDisposSub"></div></div>
+        <div class="kpi-card blue"><span class="kpi-icon">🏙️</span><div class="kpi-value kpi-loading" id="wKpiVilles">-</div><div class="kpi-label">Villes</div><div class="kpi-trend trend-neutral" id="wKpiVillesSub"></div></div>
+        <div class="kpi-card red"><span class="kpi-icon">🌾</span><div class="kpi-value kpi-loading" id="wKpiDomaines">-</div><div class="kpi-label">Domaines</div><div class="kpi-trend trend-neutral" id="wKpiDomainesSub"></div></div>
       </div>
       <div class="search-bar">
         <input class="search-input" type="text" id="workerSearch" placeholder="🔍  Rechercher..." oninput="filterWorkers()"/>
@@ -707,10 +707,10 @@
         </div>
       </div>
       <div class="kpi-grid">
-        <div class="kpi-card green"><span class="kpi-icon">📋</span><div class="kpi-value kpi-loading" id="fKpiTotal">—</div><div class="kpi-label">Formations</div><div class="kpi-trend trend-neutral" id="fKpiTotalSub"></div></div>
-        <div class="kpi-card blue"><span class="kpi-icon">✅</span><div class="kpi-value kpi-loading" id="fKpiGratuites">—</div><div class="kpi-label">Gratuites</div><div class="kpi-trend trend-neutral" id="fKpiGratuitesSub"></div></div>
-        <div class="kpi-card amber"><span class="kpi-icon">🎓</span><div class="kpi-value kpi-loading" id="fKpiCertifiantes">—</div><div class="kpi-label">Certifiantes</div><div class="kpi-trend trend-neutral" id="fKpiCertifiantesSub"></div></div>
-        <div class="kpi-card red"><span class="kpi-icon">🏙️</span><div class="kpi-value kpi-loading" id="fKpiVilles">—</div><div class="kpi-label">Villes</div><div class="kpi-trend trend-neutral" id="fKpiVillesSub"></div></div>
+        <div class="kpi-card green"><span class="kpi-icon">📋</span><div class="kpi-value kpi-loading" id="fKpiTotal">-</div><div class="kpi-label">Formations</div><div class="kpi-trend trend-neutral" id="fKpiTotalSub"></div></div>
+        <div class="kpi-card blue"><span class="kpi-icon">✅</span><div class="kpi-value kpi-loading" id="fKpiGratuites">-</div><div class="kpi-label">Gratuites</div><div class="kpi-trend trend-neutral" id="fKpiGratuitesSub"></div></div>
+        <div class="kpi-card amber"><span class="kpi-icon">🎓</span><div class="kpi-value kpi-loading" id="fKpiCertifiantes">-</div><div class="kpi-label">Certifiantes</div><div class="kpi-trend trend-neutral" id="fKpiCertifiantesSub"></div></div>
+        <div class="kpi-card red"><span class="kpi-icon">🏙️</span><div class="kpi-value kpi-loading" id="fKpiVilles">-</div><div class="kpi-label">Villes</div><div class="kpi-trend trend-neutral" id="fKpiVillesSub"></div></div>
       </div>
       <div class="search-bar">
         <input class="search-input" type="text" id="formationSearch" placeholder="🔍  Rechercher..." oninput="filterFormations()"/>
@@ -735,14 +735,14 @@
     <!-- PAGE DIAGNOSTICS -->
     <div class="page" id="page-diagnostics">
       <div class="page-header">
-        <div><div class="page-title">Diagnostics</div><div class="page-sub">Analyse phytosanitaire — maladies détectées dans l'app</div></div>
+        <div><div class="page-title">Diagnostics</div><div class="page-sub">Analyse phytosanitaire - maladies détectées dans l'app</div></div>
         <button class="refresh-btn" onclick="loadDiagnosticsPage()"><span class="spin" id="diagRefreshIcon">↻</span> Actualiser</button>
       </div>
       <div class="kpi-grid">
-        <div class="kpi-card red"><span class="kpi-icon">🔍</span><div class="kpi-value kpi-loading" id="dKpiTotal">—</div><div class="kpi-label">Diagnostics effectués</div><div class="kpi-trend trend-neutral" id="dKpiTotalSub"></div></div>
-        <div class="kpi-card amber"><span class="kpi-icon">🚨</span><div class="kpi-value kpi-loading" id="dKpiElevee">—</div><div class="kpi-label">Urgence élevée</div><div class="kpi-trend trend-up" id="dKpiEleveeSub"></div></div>
-        <div class="kpi-card blue"><span class="kpi-icon">🌾</span><div class="kpi-value kpi-loading" id="dKpiCultures">—</div><div class="kpi-label">Cultures diagnostiquées</div><div class="kpi-trend trend-neutral" id="dKpiCulturesSub"></div></div>
-        <div class="kpi-card green"><span class="kpi-icon">📅</span><div class="kpi-value kpi-loading" id="dKpiRecent">—</div><div class="kpi-label">Ce mois-ci</div><div class="kpi-trend trend-neutral" id="dKpiRecentSub"></div></div>
+        <div class="kpi-card red"><span class="kpi-icon">🔍</span><div class="kpi-value kpi-loading" id="dKpiTotal">-</div><div class="kpi-label">Diagnostics effectués</div><div class="kpi-trend trend-neutral" id="dKpiTotalSub"></div></div>
+        <div class="kpi-card amber"><span class="kpi-icon">🚨</span><div class="kpi-value kpi-loading" id="dKpiElevee">-</div><div class="kpi-label">Urgence élevée</div><div class="kpi-trend trend-up" id="dKpiEleveeSub"></div></div>
+        <div class="kpi-card blue"><span class="kpi-icon">🌾</span><div class="kpi-value kpi-loading" id="dKpiCultures">-</div><div class="kpi-label">Cultures diagnostiquées</div><div class="kpi-trend trend-neutral" id="dKpiCulturesSub"></div></div>
+        <div class="kpi-card green"><span class="kpi-icon">📅</span><div class="kpi-value kpi-loading" id="dKpiRecent">-</div><div class="kpi-label">Ce mois-ci</div><div class="kpi-trend trend-neutral" id="dKpiRecentSub"></div></div>
       </div>
       <div class="charts-row">
         <div class="chart-card"><div class="chart-title">Diagnostics par culture</div><div class="chart-sub">Nombre de diagnostics par culture</div><div class="chart-wrap"><canvas id="chartDiagCultures"></canvas></div></div>
@@ -782,10 +782,10 @@
         </div>
       </div>
       <div class="kpi-grid">
-        <div class="kpi-card green"><span class="kpi-icon">📋</span><div class="kpi-value kpi-loading" id="mKpiTotal">—</div><div class="kpi-label">Annonces totales</div><div class="kpi-trend trend-neutral" id="mKpiTotalSub"></div></div>
-        <div class="kpi-card blue"><span class="kpi-icon">🟢</span><div class="kpi-value kpi-loading" id="mKpiActives">—</div><div class="kpi-label">Actives</div><div class="kpi-trend trend-up" id="mKpiActivesSub"></div></div>
-        <div class="kpi-card amber"><span class="kpi-icon">🤝</span><div class="kpi-value kpi-loading" id="mKpiInterets">—</div><div class="kpi-label">Intérêts exprimés</div><div class="kpi-trend trend-neutral" id="mKpiInteretsSub"></div></div>
-        <div class="kpi-card red"><span class="kpi-icon">📦</span><div class="kpi-value kpi-loading" id="mKpiBesoins">—</div><div class="kpi-label">Demandes d'achat</div><div class="kpi-trend trend-neutral" id="mKpiBesoinsSub"></div></div>
+        <div class="kpi-card green"><span class="kpi-icon">📋</span><div class="kpi-value kpi-loading" id="mKpiTotal">-</div><div class="kpi-label">Annonces totales</div><div class="kpi-trend trend-neutral" id="mKpiTotalSub"></div></div>
+        <div class="kpi-card blue"><span class="kpi-icon">🟢</span><div class="kpi-value kpi-loading" id="mKpiActives">-</div><div class="kpi-label">Actives</div><div class="kpi-trend trend-up" id="mKpiActivesSub"></div></div>
+        <div class="kpi-card amber"><span class="kpi-icon">🤝</span><div class="kpi-value kpi-loading" id="mKpiInterets">-</div><div class="kpi-label">Intérêts exprimés</div><div class="kpi-trend trend-neutral" id="mKpiInteretsSub"></div></div>
+        <div class="kpi-card red"><span class="kpi-icon">📦</span><div class="kpi-value kpi-loading" id="mKpiBesoins">-</div><div class="kpi-label">Demandes d'achat</div><div class="kpi-trend trend-neutral" id="mKpiBesoinsSub"></div></div>
       </div>
       <div class="search-bar">
         <input class="search-input" type="text" id="marcheSearch" placeholder="🔍  Rechercher par culture ou localité..." oninput="filterMarche()"/>
@@ -813,7 +813,7 @@
     <!-- PAGE RÈGLES DIAGNOSTIC -->
     <div class="page" id="page-regles">
       <div class="page-header">
-        <div><div class="page-title">Règles de diagnostic</div><div class="page-sub">Base de connaissances phytosanitaires — IPR/IFRA Mali + INERA Burkina Faso</div></div>
+        <div><div class="page-title">Règles de diagnostic</div><div class="page-sub">Base de connaissances phytosanitaires - IPR/IFRA Mali + INERA Burkina Faso</div></div>
         <div style="display:flex;gap:8px">
           <button class="refresh-btn" onclick="loadReglesPage()"><span class="spin" id="reglesRefreshIcon">↻</span> Actualiser</button>
           <button class="export-btn" onclick="exportReglesCSV()">⬇ Export CSV</button>
@@ -821,10 +821,10 @@
         </div>
       </div>
       <div class="kpi-grid">
-        <div class="kpi-card green"><span class="kpi-icon">🧠</span><div class="kpi-value kpi-loading" id="rKpiTotal">—</div><div class="kpi-label">Règles totales</div><div class="kpi-trend trend-neutral" id="rKpiTotalSub"></div></div>
-        <div class="kpi-card blue"><span class="kpi-icon">🌾</span><div class="kpi-value kpi-loading" id="rKpiCultures">—</div><div class="kpi-label">Cultures couvertes</div><div class="kpi-trend trend-neutral" id="rKpiCulturesSub"></div></div>
-        <div class="kpi-card red"><span class="kpi-icon">🚨</span><div class="kpi-value kpi-loading" id="rKpiHaute">—</div><div class="kpi-label">Urgence haute</div><div class="kpi-trend trend-neutral" id="rKpiHauteSub"></div></div>
-        <div class="kpi-card amber"><span class="kpi-icon">⚠️</span><div class="kpi-value kpi-loading" id="rKpiMoyenne">—</div><div class="kpi-label">Urgence moyenne</div><div class="kpi-trend trend-neutral" id="rKpiMoyenneSub"></div></div>
+        <div class="kpi-card green"><span class="kpi-icon">🧠</span><div class="kpi-value kpi-loading" id="rKpiTotal">-</div><div class="kpi-label">Règles totales</div><div class="kpi-trend trend-neutral" id="rKpiTotalSub"></div></div>
+        <div class="kpi-card blue"><span class="kpi-icon">🌾</span><div class="kpi-value kpi-loading" id="rKpiCultures">-</div><div class="kpi-label">Cultures couvertes</div><div class="kpi-trend trend-neutral" id="rKpiCulturesSub"></div></div>
+        <div class="kpi-card red"><span class="kpi-icon">🚨</span><div class="kpi-value kpi-loading" id="rKpiHaute">-</div><div class="kpi-label">Urgence haute</div><div class="kpi-trend trend-neutral" id="rKpiHauteSub"></div></div>
+        <div class="kpi-card amber"><span class="kpi-icon">⚠️</span><div class="kpi-value kpi-loading" id="rKpiMoyenne">-</div><div class="kpi-label">Urgence moyenne</div><div class="kpi-trend trend-neutral" id="rKpiMoyenneSub"></div></div>
       </div>
       <div class="search-bar">
         <input class="search-input" type="text" id="regleSearch" placeholder="🔍  Rechercher par maladie, culture ou mot-clé..." oninput="filterRegles()"/>
@@ -849,17 +849,17 @@
     <!-- PAGE ADMINS (super_admin seulement) -->
     <div class="page" id="page-admins">
       <div class="page-header">
-        <div><div class="page-title">Gestion des administrateurs</div><div class="page-sub">Accès réservé au Super Admin — Créer et gérer les comptes admin</div></div>
+        <div><div class="page-title">Gestion des administrateurs</div><div class="page-sub">Accès réservé au Super Admin - Créer et gérer les comptes admin</div></div>
         <div style="display:flex;gap:8px">
           <button class="refresh-btn" onclick="loadAdminsPage()"><span class="spin" id="adminsRefreshIcon">↻</span> Actualiser</button>
           <button class="export-btn" onclick="addAdminModal()">+ Créer un admin</button>
         </div>
       </div>
       <div class="users-kpi-grid">
-        <div class="kpi-card green"><span class="kpi-icon">👤</span><div class="kpi-value kpi-loading" id="aKpiTotal">—</div><div class="kpi-label">Administrateurs</div><div class="kpi-trend trend-neutral" id="aKpiTotalSub"></div></div>
-        <div class="kpi-card amber"><span class="kpi-icon">🔑</span><div class="kpi-value kpi-loading" id="aKpiActifs">—</div><div class="kpi-label">Actifs</div><div class="kpi-trend trend-neutral" id="aKpiActifsSub"></div></div>
-        <div class="kpi-card blue"><span class="kpi-icon">👁</span><div class="kpi-value kpi-loading" id="aKpiViewers">—</div><div class="kpi-label">Lecture seule</div><div class="kpi-trend trend-neutral" id="aKpiViewersSub"></div></div>
-        <div class="kpi-card red"><span class="kpi-icon">⭐</span><div class="kpi-value kpi-loading" id="aKpiSuper">—</div><div class="kpi-label">Super Admins</div><div class="kpi-trend trend-neutral" id="aKpiSuperSub"></div></div>
+        <div class="kpi-card green"><span class="kpi-icon">👤</span><div class="kpi-value kpi-loading" id="aKpiTotal">-</div><div class="kpi-label">Administrateurs</div><div class="kpi-trend trend-neutral" id="aKpiTotalSub"></div></div>
+        <div class="kpi-card amber"><span class="kpi-icon">🔑</span><div class="kpi-value kpi-loading" id="aKpiActifs">-</div><div class="kpi-label">Actifs</div><div class="kpi-trend trend-neutral" id="aKpiActifsSub"></div></div>
+        <div class="kpi-card blue"><span class="kpi-icon">👁</span><div class="kpi-value kpi-loading" id="aKpiViewers">-</div><div class="kpi-label">Lecture seule</div><div class="kpi-trend trend-neutral" id="aKpiViewersSub"></div></div>
+        <div class="kpi-card red"><span class="kpi-icon">⭐</span><div class="kpi-value kpi-loading" id="aKpiSuper">-</div><div class="kpi-label">Super Admins</div><div class="kpi-trend trend-neutral" id="aKpiSuperSub"></div></div>
       </div>
       <div class="users-table-card">
         <div class="users-table-header">
@@ -875,7 +875,7 @@
       <div class="page-header">
         <div>
           <div class="page-title">Mise à jour de l'App</div>
-          <div class="page-sub">Publiez une nouvelle version — les utilisateurs seront notifiés au prochain démarrage</div>
+          <div class="page-sub">Publiez une nouvelle version - les utilisateurs seront notifiés au prochain démarrage</div>
         </div>
         <button class="refresh-btn" onclick="loadUpdatePage()"><span class="spin" id="updateRefreshIcon">↻</span> Actualiser</button>
       </div>
@@ -884,19 +884,19 @@
       <div class="kpi-grid" style="grid-template-columns:repeat(3,1fr);margin-bottom:20px">
         <div class="kpi-card green">
           <span class="kpi-icon">✅</span>
-          <div class="kpi-value kpi-loading" id="upKpiLatest" style="font-size:22px">—</div>
+          <div class="kpi-value kpi-loading" id="upKpiLatest" style="font-size:22px">-</div>
           <div class="kpi-label">Version actuelle</div>
           <div class="kpi-trend trend-up" id="upKpiLatestCode"></div>
         </div>
         <div class="kpi-card amber">
           <span class="kpi-icon">⚠️</span>
-          <div class="kpi-value kpi-loading" id="upKpiMin" style="font-size:22px">—</div>
+          <div class="kpi-value kpi-loading" id="upKpiMin" style="font-size:22px">-</div>
           <div class="kpi-label">Version minimale</div>
           <div class="kpi-trend trend-neutral" id="upKpiMinSub">En dessous = mise à jour forcée</div>
         </div>
         <div class="kpi-card blue">
           <span class="kpi-icon">🕐</span>
-          <div class="kpi-value kpi-loading" id="upKpiDate" style="font-size:14px;margin-top:4px">—</div>
+          <div class="kpi-value kpi-loading" id="upKpiDate" style="font-size:14px;margin-top:4px">-</div>
           <div class="kpi-label">Dernière publication</div>
           <div class="kpi-trend trend-neutral" id="upKpiDateSub"></div>
         </div>
@@ -952,7 +952,7 @@
         <div style="display:flex;flex-direction:column;gap:14px">
           <div class="table-card" style="background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px">
             <div class="table-title" style="margin-bottom:14px">
-              👁 Aperçu — Dialog utilisateur
+              👁 Aperçu - Dialog utilisateur
               <span class="badge badge-blue" id="upPreviewType">Optionnel</span>
             </div>
             <div style="display:flex;justify-content:center">
@@ -963,7 +963,7 @@
                 <div style="background:#2C2C2E;border-radius:14px;padding:16px;box-shadow:0 4px 20px rgba(0,0,0,.3)">
                   <div id="prevTitle" style="font-size:15px;font-weight:700;color:#fff;margin-bottom:6px">Nouvelle version disponible</div>
                   <div id="prevBody" style="font-size:12px;color:#aaa;line-height:1.5;margin-bottom:14px;min-height:40px">
-                    La version <span id="prevVersion" style="color:#fff;font-weight:600">—</span> est disponible.<br>
+                    La version <span id="prevVersion" style="color:#fff;font-weight:600">-</span> est disponible.<br>
                     <span id="prevWhatsNew" style="color:#ccc"></span>
                   </div>
                   <div style="display:flex;gap:8px">
@@ -990,15 +990,15 @@
 <!-- MODAL UTILISATEUR -->
 <div class="modal-overlay" id="userModal" onclick="if(event.target.id==='userModal')document.getElementById('userModal').classList.remove('open')">
   <div class="modal">
-    <div class="modal-title" id="modalName">—</div>
-    <div class="modal-sub" id="modalPhone">—</div>
+    <div class="modal-title" id="modalName">-</div>
+    <div class="modal-sub" id="modalPhone">-</div>
     <div class="modal-row">
-      <div class="modal-field"><div class="modal-label">Score agricole</div><div class="modal-value" id="modalScore">—</div></div>
-      <div class="modal-field"><div class="modal-label">Statut crédit</div><div class="modal-value" id="modalCredit">—</div></div>
+      <div class="modal-field"><div class="modal-label">Score agricole</div><div class="modal-value" id="modalScore">-</div></div>
+      <div class="modal-field"><div class="modal-label">Statut crédit</div><div class="modal-value" id="modalCredit">-</div></div>
     </div>
     <div class="modal-row">
-      <div class="modal-field"><div class="modal-label">Date inscription</div><div class="modal-value" id="modalDate">—</div></div>
-      <div class="modal-field"><div class="modal-label">ID utilisateur</div><div class="modal-value" id="modalId">—</div></div>
+      <div class="modal-field"><div class="modal-label">Date inscription</div><div class="modal-value" id="modalDate">-</div></div>
+      <div class="modal-field"><div class="modal-label">ID utilisateur</div><div class="modal-value" id="modalId">-</div></div>
     </div>
     <div style="margin-top:16px"><div class="modal-label" style="margin-bottom:8px">Activité détaillée</div><div id="modalStats"></div></div>
     <div style="margin-top:16px;display:flex;gap:8px">
@@ -1136,7 +1136,7 @@
     <div class="modal-row">
       <div class="modal-field"><div class="modal-label">Prix (FCFA)</div><input class="login-input" id="fFieldPrix" type="number" placeholder="0" style="margin-bottom:0"/></div>
       <div class="modal-field"><div class="modal-label">Durée</div><input class="login-input" id="fFieldDuree" placeholder="Ex: 3 jours" style="margin-bottom:0"/></div>
-      <div class="modal-field"><div class="modal-label">Horaires</div><input class="login-input" id="fFieldHoraires" placeholder="Ex: 08h–16h" style="margin-bottom:0"/></div>
+      <div class="modal-field"><div class="modal-label">Horaires</div><input class="login-input" id="fFieldHoraires" placeholder="Ex: 08h-16h" style="margin-bottom:0"/></div>
     </div>
     <div class="modal-row">
       <div class="modal-field"><div class="modal-label">Date début</div><input class="login-input" id="fFieldDateDebut" type="date" style="margin-bottom:0"/></div>
@@ -1202,9 +1202,9 @@
     </div>
     <div style="margin:10px 0"><div class="modal-label" style="margin-bottom:6px">Rôle *</div>
       <select id="aFieldRole" onchange="updatePermissionsPreset()" style="width:100%;padding:10px;background:var(--bg2);border:1px solid var(--border);border-radius:8px;color:var(--text);font-size:13px;font-family:var(--font)">
-        <option value="viewer">👁 Viewer — Lecture seule</option>
-        <option value="admin">🔑 Admin — Gestion complète</option>
-        <option value="super_admin">⭐ Super Admin — Accès total</option>
+        <option value="viewer">👁 Viewer - Lecture seule</option>
+        <option value="admin">🔑 Admin - Gestion complète</option>
+        <option value="super_admin">⭐ Super Admin - Accès total</option>
       </select>
     </div>
     <div style="margin:10px 0;padding:10px;background:var(--bg2);border-radius:8px">
@@ -1223,15 +1223,15 @@
 
 <script>
 // ════════════════════════════════════════════════════════════════════
-// CONFIG — aucune clé sensible, tout passe par les Edge Functions
+// CONFIG - aucune clé sensible, tout passe par les Edge Functions
 // ════════════════════════════════════════════════════════════════════
 const SUPABASE_URL    = 'https://vyqhzagajlbosikzfnit.supabase.co';
 const FUNCTIONS_URL   = 'https://vyqhzagajlbosikzfnit.supabase.co/functions/v1';
 const ADMIN_LOGIN_URL = FUNCTIONS_URL + '/admin-login';
-// ✅ Aucune clé API ici — le frontend n'accède JAMAIS directement à la DB
+// ✅ Aucune clé API ici - le frontend n'accède JAMAIS directement à la DB
 
 // ════════════════════════════════════════════════════════════════════
-// SESSION — stockée en mémoire uniquement (jamais dans localStorage)
+// SESSION - stockée en mémoire uniquement (jamais dans localStorage)
 // ════════════════════════════════════════════════════════════════════
 let adminToken    = null;
 let currentAdmin  = null;
@@ -1280,17 +1280,17 @@ function applyTablePermissions() {
 }
 
 // ════════════════════════════════════════════════════════════════════
-// PROTECTION XSS — utiliser esc() sur toutes les données affichées
+// PROTECTION XSS - utiliser esc() sur toutes les données affichées
 // ════════════════════════════════════════════════════════════════════
 function esc(str) {
-  if (str === null || str === undefined) return '—';
+  if (str === null || str === undefined) return '-';
   return String(str)
     .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;').replace(/'/g, '&#039;');
 }
 
 // ════════════════════════════════════════════════════════════════════
-// TOAST — notifications visuelles non-bloquantes
+// TOAST - notifications visuelles non-bloquantes
 // ════════════════════════════════════════════════════════════════════
 function toast(msg, type='success') {
   const el = document.createElement('div');
@@ -1301,7 +1301,7 @@ function toast(msg, type='success') {
 }
 
 // ════════════════════════════════════════════════════════════════════
-// LOGIN — appelle l'Edge Function admin-login
+// LOGIN - appelle l'Edge Function admin-login
 // ════════════════════════════════════════════════════════════════════
 async function doLogin() {
   const username = document.getElementById('loginUser').value.trim();
@@ -1370,7 +1370,7 @@ document.getElementById('sidebarRole').innerHTML = esc(currentAdmin.department |
     loadDashboard();
 
   } catch (e) {
-    errEl.textContent   = 'Erreur de connexion — vérifiez votre réseau';
+    errEl.textContent   = 'Erreur de connexion - vérifiez votre réseau';
     errEl.style.display = 'block';
   } finally {
     btn.textContent = 'Se connecter';
@@ -1394,7 +1394,7 @@ function doLogout() {
 }
 
 // ════════════════════════════════════════════════════════════════════
-// SESSION TIMER — affiche le temps restant, déconnecte à expiration
+// SESSION TIMER - affiche le temps restant, déconnecte à expiration
 // ════════════════════════════════════════════════════════════════════
 function startSessionTimer() {
   if (sessionTimer) clearInterval(sessionTimer);
@@ -1408,7 +1408,7 @@ function startSessionTimer() {
 }
 
 // ════════════════════════════════════════════════════════════════════
-// AUTO-REFRESH — toutes les 5 minutes
+// AUTO-REFRESH - toutes les 5 minutes
 // ════════════════════════════════════════════════════════════════════
 function startAutoRefresh() {
   if (autoRefreshInterval) clearInterval(autoRefreshInterval);
@@ -1428,7 +1428,7 @@ function startAutoRefresh() {
 }
 
 // ════════════════════════════════════════════════════════════════════
-// ADMIN FETCH — toutes les requêtes passent par les Edge Functions
+// ADMIN FETCH - toutes les requêtes passent par les Edge Functions
 // Jamais d'accès direct à /rest/v1/
 // ════════════════════════════════════════════════════════════════════
 async function adminFetch(functionName, options = {}) {
@@ -1500,7 +1500,7 @@ function setKPI(vid, val, sid, sub) {
 let chartRevenue=null, chartCultures=null;
 
 // Revenus Mobile Money : analyses de sol et mises en relation. Les achats de
-// PDF sont comptés à part par get-admin-stats — sans cette seconde source, le
+// PDF sont comptés à part par get-admin-stats - sans cette seconde source, le
 // KPI « Revenus » ignorait purement et simplement les analyses de sol vendues.
 let paiementsStats = null;
 
@@ -1555,7 +1555,7 @@ async function loadKPIs() {
   // La ventilation s'affiche dès qu'il y a deux sources : un total consolidé
   // sans détail est invérifiable, et c'est la première question qu'on pose.
   document.getElementById('kpiRevenueSub').innerHTML = revenuMobile > 0
-    ? `${ventesPdf + ventesMobile} achats — dont ${revenuMobile.toLocaleString('fr-FR')} FCFA hors PDF`
+    ? `${ventesPdf + ventesMobile} achats - dont ${revenuMobile.toLocaleString('fr-FR')} FCFA hors PDF`
     : `${ventesPdf} achats`
   
   document.getElementById('kpiProductions').textContent = stats.productions_total || 0
@@ -1599,12 +1599,47 @@ let partenairesData = null;
 
 const PART_ROLES = { ong: 'ONG', microfinance: 'Microfinance', etat: 'Ministère' };
 
+// La licence est contrôlée par le serveur ; cette cellule l'affiche et la prolonge.
+function celluleLicence(o) {
+  const l = o.licence;
+  // Tant que la nouvelle version du serveur n'est pas en ligne, rien à afficher.
+  if (!l) return '<span class="td-muted">-</span>';
+  const fin = l.fin ? new Date(l.fin).toLocaleDateString('fr-FR', { timeZone: 'UTC' }) : '';
+  const etat = l.etat === 'active'
+    ? `<span class="badge ${l.jours_restants <= 30 ? 'badge-amber' : 'badge-green'}">Jusqu'au ${fin}</span>`
+    : `<span class="badge badge-red">${l.etat === 'expiree' ? 'Expirée le ' + fin : 'Aucune'}</span>`;
+  return `${etat}<div style="display:flex;gap:4px;margin-top:6px;flex-wrap:wrap">
+    <button class="export-btn" data-nom="${esc(o.nom)}" onclick="prolongerLicence(${o.id}, this.dataset.nom, 6)">+ 6 mois</button>
+    <button class="export-btn" data-nom="${esc(o.nom)}" onclick="prolongerLicence(${o.id}, this.dataset.nom, 12)">+ 12 mois</button>
+    <button class="export-btn" data-nom="${esc(o.nom)}" data-fin="${l.fin ? l.fin.slice(0, 10) : ''}" onclick="changerFinLicence(${o.id}, this.dataset.nom, this.dataset.fin)">Date...</button>
+  </div>`;
+}
+
+async function envoyerLicence(corps) {
+  try {
+    const r = await adminFetch('admin-partenaires', { method: 'PATCH', body: { type: 'licence', ...corps } });
+    toast(`Licence jusqu'au ${new Date(r.licence.fin).toLocaleDateString('fr-FR', { timeZone: 'UTC' })}`);
+    await loadPartenairesPage();
+  } catch(e) { toast(e.message, 'error'); }
+}
+
+async function prolongerLicence(id, nom, mois) {
+  if (!confirm(`Ajouter ${mois} mois à la licence de ${nom} ?`)) return;
+  await envoyerLicence({ id, mois });
+}
+
+async function changerFinLicence(id, nom, fin) {
+  const saisie = prompt(`Dernier jour de la licence de ${nom} (AAAA-MM-JJ). Une date passée la termine tout de suite.`, fin);
+  if (!saisie) return;
+  await envoyerLicence({ id, fin: saisie.trim() });
+}
+
 async function loadPartenairesPage() {
   try {
     partenairesData = await adminFetch('admin-partenaires');
   } catch(e) {
     document.getElementById('orgTableBody').innerHTML =
-      `<tr><td colspan="5" class="td-muted">${esc(e.message)}</td></tr>`;
+      `<tr><td colspan="6" class="td-muted">${esc(e.message)}</td></tr>`;
     return;
   }
   const d = partenairesData;
@@ -1612,14 +1647,15 @@ async function loadPartenairesPage() {
   document.getElementById('orgTableBody').innerHTML = d.organisations.length
     ? d.organisations.map(o => `<tr>
         <td>${esc(o.nom)}</td>
-        <td>${esc(PART_ROLES[o.type] || o.type || '—')}</td>
-        <td class="td-muted" style="font-size:12px">${esc(o.contact || '—')}</td>
+        <td>${esc(PART_ROLES[o.type] || o.type || '-')}</td>
+        <td class="td-muted" style="font-size:12px">${esc(o.contact || '-')}</td>
         <td>${o.user_quota || 50}</td>
+        <td>${celluleLicence(o)}</td>
         <td>${o.is_active !== false
           ? `<span class="badge badge-green">Active</span> <button class="export-btn" onclick="basculerPartenaire('organisation',${o.id},false)">Désactiver</button>`
           : `<span class="badge badge-red">Inactive</span> <button class="export-btn" onclick="basculerPartenaire('organisation',${o.id},true)">Réactiver</button>`}</td>
       </tr>`).join('')
-    : '<tr><td colspan="5" class="td-muted">Aucune organisation</td></tr>';
+    : '<tr><td colspan="6" class="td-muted">Aucune organisation</td></tr>';
 
   // Les listes déroulantes se remplissent des organisations actives : créer un
   // compte rattaché à une organisation désactivée n'aurait aucun sens.
@@ -1633,8 +1669,8 @@ async function loadPartenairesPage() {
   document.getElementById('cptTableBody').innerHTML = d.comptes.length
     ? d.comptes.map(c => `<tr>
         <td><strong>${esc(c.username)}</strong></td>
-        <td>${esc(c.name || '—')}</td>
-        <td>${esc(c.organisation || '—')}<br><span class="td-muted" style="font-size:11px">${esc(c.region || 'National')}</span></td>
+        <td>${esc(c.name || '-')}</td>
+        <td>${esc(c.organisation || '-')}<br><span class="td-muted" style="font-size:11px">${esc(c.region || 'National')}</span></td>
         <td>${esc(PART_ROLES[c.role] || c.role)}</td>
         <td class="td-muted" style="font-size:12px">${c.last_login ? new Date(c.last_login).toLocaleDateString('fr-FR') : 'jamais'}</td>
         <td>
@@ -1648,8 +1684,8 @@ async function loadPartenairesPage() {
 
   document.getElementById('prjTableBody').innerHTML = d.projets.length
     ? d.projets.map(p => `<tr>
-        <td>${esc(p.nom)}<br><span class="td-muted" style="font-size:11px">${esc(p.organisation || '—')}</span></td>
-        <td><strong>${esc(p.code_inscription || '—')}</strong></td>
+        <td>${esc(p.nom)}<br><span class="td-muted" style="font-size:11px">${esc(p.organisation || '-')}</span></td>
+        <td><strong>${esc(p.code_inscription || '-')}</strong></td>
         <td>${p.beneficiaires || 0}</td>
         <td>${p.is_active !== false
           ? `<span class="badge badge-green">Actif</span> <button class="export-btn" onclick="basculerPartenaire('projet',${p.id},false)">Clôturer</button>`
@@ -1692,7 +1728,7 @@ async function creerCompte() {
     // Le mot de passe n'existe plus qu'en empreinte après cet instant : s'il
     // n'est pas noté maintenant, il faudra le réinitialiser.
     prompt(
-      `Compte créé. Transmettez ces identifiants au partenaire — le mot de passe ne pourra plus être relu :`,
+      `Compte créé. Transmettez ces identifiants au partenaire - le mot de passe ne pourra plus être relu :`,
       `Identifiant : ${username}\nMot de passe : ${r.mot_de_passe}`
     );
     ['cptUser','cptNom','cptMdp','cptRegion'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
@@ -1721,7 +1757,7 @@ async function reinitialiserMotDePasse(id, username) {
   if (!confirm(`Réinitialiser le mot de passe de ${username} ? L'ancien cessera immédiatement de fonctionner.`)) return;
   try {
     const r = await adminFetch('admin-partenaires', { method: 'PATCH', body: { type: 'motdepasse', id } });
-    prompt(`Nouveau mot de passe pour ${username} — notez-le, il ne sera plus lisible :`, r.mot_de_passe);
+    prompt(`Nouveau mot de passe pour ${username} - notez-le, il ne sera plus lisible :`, r.mot_de_passe);
   } catch(e) { toast(e.message, 'error'); }
 }
 
@@ -1771,7 +1807,7 @@ async function loadParcellesPage() {
         <td>${esc(p.nom || 'Sans nom')}<br><span class="td-muted" style="font-size:11px">${esc(p.culture || p.region)}</span></td>
         <td>${p.hectares.toLocaleString('fr-FR')} ha</td>
         <td>${p.methode === 'gps' ? 'Marche GPS' : 'Carte'}</td>
-        <td>${p.analysee ? '<span class="badge badge-green">Analysée</span>' : '<span class="td-muted">—</span>'}</td>
+        <td>${p.analysee ? '<span class="badge badge-green">Analysée</span>' : '<span class="td-muted">-</span>'}</td>
       </tr>`).join('')
     : '<tr><td colspan="4" class="td-muted">Aucune parcelle</td></tr>';
 
@@ -1858,7 +1894,7 @@ async function loadCorrectifsPage() {
       <td>${esc(COR_LIBELLES[c.champ] || c.champ)}</td>
       <td>${esc(c.culture || 'toutes cultures')}${c.variete ? ' · ' + esc(c.variete) : ''}${c.motif_like ? `<br><span class="td-muted" style="font-size:11px">contient ${esc(c.motif_like)}</span>` : ''}</td>
       <td style="max-width:260px">${esc(c.nouvelle_valeur)}</td>
-      <td class="td-muted" style="font-size:12px;max-width:200px">${esc(c.commentaire || '—')}</td>
+      <td class="td-muted" style="font-size:12px;max-width:200px">${esc(c.commentaire || '-')}</td>
       <td class="td-muted" style="font-size:12px">${new Date(c.created_at).toLocaleDateString('fr-FR')}<br>${esc(c.created_by || '')}</td>
       <td>${c.actif
         ? `<span class="badge badge-green">Actif</span><br><button class="export-btn" style="margin-top:6px" onclick="basculerCorrectif(${c.id}, false)">Désactiver</button>`
@@ -1868,7 +1904,7 @@ async function loadCorrectifsPage() {
 }
 
 // ════════════════════════════════════════════════════════════════════
-// DIFFUSIONS — alertes phytosanitaires et informations
+// DIFFUSIONS - alertes phytosanitaires et informations
 // ════════════════════════════════════════════════════════════════════
 async function loadDiffusionsPage() {
   const corps = document.getElementById('difTableBody');
@@ -1883,7 +1919,7 @@ async function loadDiffusionsPage() {
 
   const liste = r.diffusions || [];
   document.getElementById('difCountBadge').textContent = liste.length;
-  const jour = d => d ? new Date(d).toLocaleDateString('fr-FR') : '—';
+  const jour = d => d ? new Date(d).toLocaleDateString('fr-FR') : '-';
 
   corps.innerHTML = liste.length ? liste.map(d => {
     // Une diffusion peut être active en base et déjà périmée : l'application
@@ -1933,7 +1969,7 @@ async function publierDiffusion() {
         pousser: document.getElementById('difPousser').checked,
       },
     });
-    toast(`Diffusion publiée — ${r.appareils_notifies || 0} appareil(s) notifié(s)`, 'success');
+    toast(`Diffusion publiée - ${r.appareils_notifies || 0} appareil(s) notifié(s)`, 'success');
     document.getElementById('difTitre').value = '';
     document.getElementById('difMessage').value = '';
     loadDiffusionsPage();
@@ -1995,7 +2031,7 @@ async function basculerCorrectif(id, actif) {
 // ── Paiements Mobile Money ──────────────────────────────────────────────────
 // Second chemin de validation, à côté des boutons Telegram. Le bot est le
 // chemin rapide ; celui-ci existe pour les jours où le téléphone est perdu,
-// le bot révoqué ou le réseau absent — un agriculteur qui a payé et reste
+// le bot révoqué ou le réseau absent - un agriculteur qui a payé et reste
 // bloqué ne recommence pas.
 let paiementsAffiches = [];
 
@@ -2048,12 +2084,12 @@ async function loadPaiementsPage() {
     const actions = p.statut === 'attente'
       ? `<button class="export-btn" onclick="validerPaiement(${p.id})">✅ Valider</button>
          <button class="export-btn" onclick="rejeterPaiement(${p.id})">❌ Rejeter</button>`
-      : `<span class="td-muted" style="font-size:12px">${esc(p.valide_par || '—')}${p.valide_le ? ' · ' + new Date(p.valide_le).toLocaleDateString('fr-FR') : ''}</span>`;
+      : `<span class="td-muted" style="font-size:12px">${esc(p.valide_par || '-')}${p.valide_le ? ' · ' + new Date(p.valide_le).toLocaleDateString('fr-FR') : ''}</span>`;
     return `<tr>
       <td>${recu.toLocaleDateString('fr-FR')}<br><span class="td-muted" style="font-size:11px">${recu.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}</span></td>
       <td><strong>${(p.montant || 0).toLocaleString('fr-FR')}</strong> FCFA${p.frais ? `<br><span class="td-muted" style="font-size:11px">frais ${p.frais.toLocaleString('fr-FR')} F</span>` : ''}</td>
       <td>${({ orange: 'Orange Money', moov: 'Moov Money', telecel: 'Telecel Money' })[p.operateur] || esc(p.operateur)}${p.fournisseur ? `<br><span class="td-muted" style="font-size:11px">${p.fournisseur === 'manuel' ? 'Transfert manuel' : 'En ligne (YengaPay)'}</span>` : ''}</td>
-      <td>${esc(p.numero_payeur || '—')}<br><span class="td-muted" style="font-size:11px">${esc(p.nom_utilisateur || ('#' + p.user_id))}</span></td>
+      <td>${esc(p.numero_payeur || '-')}<br><span class="td-muted" style="font-size:11px">${esc(p.nom_utilisateur || ('#' + p.user_id))}</span></td>
       <td>${esc(PAY_OBJETS[p.objet_type] || p.objet_type)}</td>
       <td><span class="badge ${st.badge}">${st.libelle}</span>${p.motif_rejet ? `<br><span class="td-muted" style="font-size:11px">${esc(p.motif_rejet)}</span>` : ''}</td>
       <td>${actions}</td>
@@ -2077,7 +2113,7 @@ async function validerPaiement(id) {
 }
 
 async function rejeterPaiement(id) {
-  const motif = prompt("Motif du rejet — l'agriculteur le recevra :", "Versement introuvable sur le compte marchand.");
+  const motif = prompt("Motif du rejet - l'agriculteur le recevra :", "Versement introuvable sur le compte marchand.");
   if (motif === null) return;
   if (motif.trim().length < 5) { toast('Indiquez un motif', 'error'); return; }
   try {
@@ -2131,7 +2167,7 @@ async function loadRetraits() {
     <div style="padding:16px;border-bottom:1px solid #2A3A2A">
       <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">
         <div>
-          <div style="font-weight:600">${(d.montant||0).toLocaleString('fr-FR')} FCFA — ${d.operateur === 'moov' ? 'Moov Money' : 'Orange Money'}</div>
+          <div style="font-weight:600">${(d.montant||0).toLocaleString('fr-FR')} FCFA - ${d.operateur === 'moov' ? 'Moov Money' : 'Orange Money'}</div>
           <div class="td-muted" style="font-size:12px;margin-top:2px">${esc(d.auteur || d.auteur_id)} · ${esc(d.numero)} · ${new Date(d.created_at).toLocaleDateString('fr-FR')}</div>
         </div>
         <div class="td-muted" style="font-size:13px">Code : <strong>${esc(d.code_ussd)}</strong></div>
@@ -2158,7 +2194,7 @@ async function payerRetrait(id) {
 }
 
 async function refuserRetrait(id) {
-  const motif = prompt("Motif du refus — l'auteur le lira :");
+  const motif = prompt("Motif du refus - l'auteur le lira :");
   if (motif === null) return;
   if (motif.trim().length < 5) { toast('Indiquez un motif', 'error'); return; }
   try {
@@ -2215,7 +2251,7 @@ async function loadTableScores() {
 
 async function loadTableBoutiques() {
   const shops=(await adminFetch('get-shops')).sort((a,b)=>(b.rating||0)-(a.rating||0)).slice(0,5);
-  document.getElementById('tableBoutiques').innerHTML=shops.map(s=>`<tr><td>${esc(s.name.length>22?s.name.slice(0,22)+'…':s.name)}</td><td class="td-muted">${esc(s.city)}</td><td>⭐ ${s.rating?s.rating.toFixed(1):'—'}</td><td>${s.is_featured?'<span class="badge badge-amber">⭐ Vedette</span>':'<span class="td-muted">—</span>'}</td></tr>`).join('')||'<tr><td colspan="4" class="td-muted">Aucune</td></tr>';
+  document.getElementById('tableBoutiques').innerHTML=shops.map(s=>`<tr><td>${esc(s.name.length>22?s.name.slice(0,22)+'…':s.name)}</td><td class="td-muted">${esc(s.city)}</td><td>⭐ ${s.rating?s.rating.toFixed(1):'-'}</td><td>${s.is_featured?'<span class="badge badge-amber">⭐ Vedette</span>':'<span class="td-muted">-</span>'}</td></tr>`).join('')||'<tr><td colspan="4" class="td-muted">Aucune</td></tr>';
 }
 
 async function loadTableDiagnostics() {
@@ -2223,8 +2259,8 @@ async function loadTableDiagnostics() {
     const diags=(await adminFetch('get-diagnostics')).slice(0,6);
     document.getElementById('tableDiagnostics').innerHTML=diags.map(d=>{
       const badge=d.urgency==='Élevée'?'badge-red':d.urgency==='Modérée'?'badge-amber':'badge-green';
-      const m=d.rule_matched||'—';
-      return `<tr><td>${esc(d.culture_name)}</td><td class="td-muted">${esc(m.length>24?m.slice(0,24)+'…':m)}</td><td><span class="badge ${badge}">${esc(d.urgency||'—')}</span></td></tr>`;
+      const m=d.rule_matched||'-';
+      return `<tr><td>${esc(d.culture_name)}</td><td class="td-muted">${esc(m.length>24?m.slice(0,24)+'…':m)}</td><td><span class="badge ${badge}">${esc(d.urgency||'-')}</span></td></tr>`;
     }).join('')||'<tr><td colspan="3" class="td-muted">Aucun</td></tr>';
   } catch { document.getElementById('tableDiagnostics').innerHTML='<tr><td colspan="3" class="td-muted">Non disponible</td></tr>'; }
 }
@@ -2293,7 +2329,7 @@ function renderUsersTable() {
   const start=(currentPage-1)*PER_PAGE;
   const page=filteredUsers.slice(start,start+PER_PAGE);
   document.getElementById('usersCountBadge').textContent=total;
-  document.getElementById('usersCountText').textContent=`${start+1}–${Math.min(start+PER_PAGE,total)} sur ${total}`;
+  document.getElementById('usersCountText').textContent=`${start+1}-${Math.min(start+PER_PAGE,total)} sur ${total}`;
   document.getElementById('usersTableBody').innerHTML=page.map(u=>{
     const initials=`${(u.first_name||'?')[0]}${(u.last_name||'?')[0]}`.toUpperCase();
     const pct=Math.min(100,(u.score_agricole||0));
@@ -2302,7 +2338,7 @@ function renderUsersTable() {
     const inactive=u.is_active===false?'opacity:.5':'';
     return `<tr style="${inactive}">
       <td><div class="user-name-cell"><div class="user-avatar">${initials}</div><div><div>${esc(u.first_name)} ${esc(u.last_name)}</div>${u.is_active===false?'<div style="font-size:10px;color:var(--red)">Compte désactivé</div>':''}</div></div></td>
-      <td class="td-phone">${esc(u.phone_number||'—')}</td>
+      <td class="td-phone">${esc(u.phone_number||'-')}</td>
       <td><div class="score-val">${u.score_agricole||0} pts</div><div class="score-bar"><div class="score-fill" style="width:${pct}%"></div></div></td>
       <td><span class="badge ${badge}">${esc(u.statut_credit||'Insuffisant')}</span></td>
       <td class="td-muted">${date}</td>
@@ -2377,7 +2413,7 @@ async function loadResetCodes() {
     document.getElementById('resetCountBadge').textContent=resets.length;
     if(resets.length===0){document.getElementById('resetCodesBody').innerHTML='<tr><td colspan="5" class="td-muted" style="text-align:center;padding:12px">✅ Aucune demande en attente</td></tr>';icon.classList.remove('spinning');return;}
     document.getElementById('resetCodesBody').innerHTML=resets.map(r=>{
-      const name=esc(r.user_name||'—');
+      const name=esc(r.user_name||'-');
       const exp=new Date(r.expires_at);
       const diff=Math.max(0,Math.floor((exp-new Date())/60000));
       const expText=diff>0?`⏱ ${diff} min`:'❌ Expiré';
@@ -2451,16 +2487,16 @@ function renderBoutiquesTable() {
   const start=(boutiqueCurrentPage-1)*BOUTIQUES_PER_PAGE;
   const page=filteredBoutiques.slice(start,start+BOUTIQUES_PER_PAGE);
   document.getElementById('boutiquesCountBadge').textContent=total;
-  document.getElementById('boutiquesCountText').textContent=`${start+1}–${Math.min(start+BOUTIQUES_PER_PAGE,total)} sur ${total}`;
+  document.getElementById('boutiquesCountText').textContent=`${start+1}-${Math.min(start+BOUTIQUES_PER_PAGE,total)} sur ${total}`;
   document.getElementById('boutiquesTableBody').innerHTML=page.map(b=>{
     const p=[b.engrais?'🌿 Engrais':'',b.semences?'🌱 Semences':'',b.phytosanitaires?'💊 Phyto':'',b.materiel?'🔧 Matériel':''].filter(Boolean).join(' ');
     return `<tr>
       <td><strong>${esc(b.name)}</strong></td>
       <td class="td-muted">${esc(b.city)}</td>
-      <td style="font-size:11px">${p||'—'}</td>
-      <td>⭐ ${b.rating?b.rating.toFixed(1):'—'}</td>
-      <td>${b.is_featured?'<span class="badge badge-amber">⭐ Vedette</span>':'<span class="td-muted">—</span>'}</td>
-      <td class="td-muted" style="font-size:11px">${esc(b.phone_number||'—')}</td>
+      <td style="font-size:11px">${p||'-'}</td>
+      <td>⭐ ${b.rating?b.rating.toFixed(1):'-'}</td>
+      <td>${b.is_featured?'<span class="badge badge-amber">⭐ Vedette</span>':'<span class="td-muted">-</span>'}</td>
+      <td class="td-muted" style="font-size:11px">${esc(b.phone_number||'-')}</td>
       <td><div style="display:flex;gap:5px">
         <button onclick="editBoutique(${b.id})" class="btn-action">✏️</button>
         <button onclick="toggleVedette(${b.id},${b.is_featured})" class="btn-action" style="color:${b.is_featured?'var(--amber)':'var(--muted)'}">${b.is_featured?'★':'☆'}</button>
@@ -2608,7 +2644,7 @@ async function publierDocument(id) {
 }
 
 async function refuserDocument(id) {
-  const motif = prompt("Motif du refus — le créateur le lira pour corriger :");
+  const motif = prompt("Motif du refus - le créateur le lira pour corriger :");
   if (motif === null) return;
   if (motif.trim().length < 5) { toast('Indiquez un motif', 'error'); return; }
   try {
@@ -2935,7 +2971,7 @@ function renderPdfsTable() {
 
         <td>
           <span class="badge badge-amber">
-            ${esc(p.category || '—')}
+            ${esc(p.category || '-')}
           </span>
         </td>
 
@@ -3300,17 +3336,17 @@ function renderDiagTable(){
   const start=(diagCurrentPage-1)*DIAG_PER_PAGE;
   const page=filteredDiags.slice(start,start+DIAG_PER_PAGE);
   document.getElementById('diagCountBadge').textContent=total;
-  document.getElementById('diagCountText').textContent=`${start+1}–${Math.min(start+DIAG_PER_PAGE,total)} sur ${total}`;
+  document.getElementById('diagCountText').textContent=`${start+1}-${Math.min(start+DIAG_PER_PAGE,total)} sur ${total}`;
   document.getElementById('diagTableBody').innerHTML=page.map(d=>{
     const badge=d.urgency==='Élevée'?'badge-red':d.urgency==='Modérée'?'badge-amber':'badge-green';
     const date=new Date(d.created_at).toLocaleDateString('fr-FR',{day:'2-digit',month:'short',year:'numeric'});
-    const symptom=esc(d.symptom_text||'—');
+    const symptom=esc(d.symptom_text||'-');
     const symptomShort=symptom.length>40?symptom.slice(0,40)+'…':symptom;
     return `<tr>
       <td><strong>${esc(d.culture_name)}</strong>${d.variety_name?`<br><span class="td-muted" style="font-size:10px">${esc(d.variety_name)}</span>`:''}</td>
-      <td>${esc((d.rule_matched||'—').length>35?(d.rule_matched||'—').slice(0,35)+'…':(d.rule_matched||'—'))}</td>
+      <td>${esc((d.rule_matched||'-').length>35?(d.rule_matched||'-').slice(0,35)+'…':(d.rule_matched||'-'))}</td>
       <td class="td-muted" style="font-size:11px">${symptomShort}</td>
-      <td><span class="badge ${badge}">${esc(d.urgency||'—')}</span></td>
+      <td><span class="badge ${badge}">${esc(d.urgency||'-')}</span></td>
       <td class="td-muted">${date}</td>
     </tr>`;
   }).join('')||'<tr><td colspan="5" class="td-muted" style="text-align:center;padding:20px">Aucun diagnostic trouvé</td></tr>';
@@ -3345,7 +3381,7 @@ async function loadWorkersPage(){
     filteredWorkers=[...allWorkers];workersPage=1;renderWorkersTable();
   }catch(e){
     document.getElementById('workersTableBody').innerHTML='<tr><td colspan="7" class="td-muted" style="text-align:center;padding:20px">Table workers non trouvée</td></tr>';
-    ['wKpiTotal','wKpiDispos','wKpiVilles','wKpiDomaines'].forEach(id=>{const el=document.getElementById(id);el.textContent='—';el.classList.remove('kpi-loading');});
+    ['wKpiTotal','wKpiDispos','wKpiVilles','wKpiDomaines'].forEach(id=>{const el=document.getElementById(id);el.textContent='-';el.classList.remove('kpi-loading');});
   }
   icon.classList.remove('spinning');
 }
@@ -3362,20 +3398,20 @@ function renderWorkersTable(){
   const start=(workersPage-1)*WORKERS_PER_PAGE;
   const page=filteredWorkers.slice(start,start+WORKERS_PER_PAGE);
   document.getElementById('workersCountBadge').textContent=total;
-  document.getElementById('workersCountText').textContent=`${start+1}–${Math.min(start+WORKERS_PER_PAGE,total)} sur ${total}`;
+  document.getElementById('workersCountText').textContent=`${start+1}-${Math.min(start+WORKERS_PER_PAGE,total)} sur ${total}`;
   document.getElementById('workersTableBody').innerHTML=page.map(w=>{
     const initials=`${(w.first_name||'?')[0]}${(w.last_name||'?')[0]}`.toUpperCase();
     const avatarHtml=w.photo_url?`<img src="${esc(w.photo_url)}" style="width:30px;height:30px;border-radius:50%;object-fit:cover;flex-shrink:0" onerror="this.style.display='none';this.nextSibling.style.display='inline-flex'">`:'' ;
     const fallback=`<div class="user-avatar" ${w.photo_url?'style="display:none"':''}>${initials}</div>`;
     const dispo=w.available!==false;
     const dispoBadge=dispo?'<span class="badge badge-green">✅ Dispo</span>':'<span class="badge badge-red">❌ Indispo</span>';
-    const whatsapp=w.whatsapp_number||w.phone_number||'—';
+    const whatsapp=w.whatsapp_number||w.phone_number||'-';
     return `<tr>
       <td><div class="user-name-cell">${avatarHtml}${fallback}<div>${esc(w.first_name)} ${esc(w.last_name)}</div></div></td>
       <td class="td-phone">${esc(whatsapp)}</td>
-      <td class="td-muted">${esc(w.city||'—')}</td>
-      <td><span class="badge badge-blue">${esc(w.domain||'—')}</span></td>
-      <td class="td-muted" style="font-size:11px">${esc(w.contract_type||'—')}</td>
+      <td class="td-muted">${esc(w.city||'-')}</td>
+      <td><span class="badge badge-blue">${esc(w.domain||'-')}</span></td>
+      <td class="td-muted" style="font-size:11px">${esc(w.contract_type||'-')}</td>
       <td>${dispoBadge}</td>
       <td><div style="display:flex;gap:5px">
         <button onclick="editWorker(${w.id})" class="btn-action">✏️</button>
@@ -3547,14 +3583,14 @@ function renderFormationsTable(){
   const start=(formationsPage-1)*FORMATIONS_PER_PAGE;
   const page=filteredFormations.slice(start,start+FORMATIONS_PER_PAGE);
   document.getElementById('formationsCountBadge').textContent=total;
-  document.getElementById('formationsCountText').textContent=`${start+1}–${Math.min(start+FORMATIONS_PER_PAGE,total)} sur ${total}`;
+  document.getElementById('formationsCountText').textContent=`${start+1}-${Math.min(start+FORMATIONS_PER_PAGE,total)} sur ${total}`;
   document.getElementById('formationsTableBody').innerHTML=page.map(f=>`<tr>
     <td><strong>${esc(f.title)}</strong><br><span class="td-muted" style="font-size:10px">${esc(f.organisme)}</span></td>
     <td class="td-muted">${esc(f.ville)}</td>
-    <td><span class="badge badge-blue">${esc(f.categorie||'—')}</span></td>
+    <td><span class="badge badge-blue">${esc(f.categorie||'-')}</span></td>
     <td>${f.is_free?'<span class="badge badge-green">Gratuit</span>':`<span class="trend-up">${(f.prix||0).toLocaleString('fr-FR')} F</span>`}</td>
     <td>${f.is_certifiante?'<span class="badge badge-amber">🎓 Oui</span>':'<span class="td-muted">Non</span>'}</td>
-    <td class="td-muted" style="font-size:11px">${esc(f.date_debut||'—')}</td>
+    <td class="td-muted" style="font-size:11px">${esc(f.date_debut||'-')}</td>
     <td><div style="display:flex;gap:5px">
       <button onclick="editFormation(${f.id})" class="btn-action">✏️</button>
       <button onclick="toggleFormationActive(${f.id},${f.is_active})" class="btn-action" style="color:${f.is_active?'var(--vert2)':'var(--muted)'}">${f.is_active?'👁':'🚫'}</button>
@@ -3667,7 +3703,7 @@ async function loadMarchePage(){
     setKPI('mKpiBesoins',besoins,'mKpiBesoinsSub',`${allMarche.length-besoins} offres`);
     filteredMarche=[...allMarche];marcheCurrentPage=1;renderMarcheTable();
   }catch(e){
-    document.getElementById('marcheTableBody').innerHTML='<tr><td colspan="10" class="td-muted" style="text-align:center;padding:20px">Table market_listings non disponible — '+esc(e.message)+'</td></tr>';
+    document.getElementById('marcheTableBody').innerHTML='<tr><td colspan="10" class="td-muted" style="text-align:center;padding:20px">Table market_listings non disponible - '+esc(e.message)+'</td></tr>';
     ['mKpiTotal','mKpiActives','mKpiInterets','mKpiBesoins'].forEach(id=>{const el=document.getElementById(id);if(el){el.textContent='0';el.classList.remove('kpi-loading');}});
   }
   icon.classList.remove('spinning');
@@ -3691,18 +3727,18 @@ function renderMarcheTable(){
   const start=(marcheCurrentPage-1)*MARCHE_PER_PAGE;
   const page=filteredMarche.slice(start,start+MARCHE_PER_PAGE);
   document.getElementById('marcheCountBadge').textContent=total;
-  document.getElementById('marcheCountText').textContent=`${start+1}–${Math.min(start+MARCHE_PER_PAGE,total)} sur ${total}`;
+  document.getElementById('marcheCountText').textContent=`${start+1}-${Math.min(start+MARCHE_PER_PAGE,total)} sur ${total}`;
   document.getElementById('marcheTableBody').innerHTML=page.map(l=>{
     const typeBadge=l.listing_type==='offer'?'<span class="badge badge-green">🌾 Offre</span>':'<span class="badge badge-amber">🛒 Besoin</span>';
     const statusBadge=l.is_available&&!l.is_deleted?'<span class="badge badge-green">Actif</span>':'<span class="badge badge-red">Inactif</span>';
     const date=new Date(l.created_at).toLocaleDateString('fr-FR',{day:'2-digit',month:'short'});
-    const prix=l.price_per_unit?`${Number(l.price_per_unit).toLocaleString('fr-FR')} F/${esc(l.unit)}`:'—';
+    const prix=l.price_per_unit?`${Number(l.price_per_unit).toLocaleString('fr-FR')} F/${esc(l.unit)}`:'-';
     return `<tr>
       <td><strong>${esc(l.culture_name)}</strong></td>
       <td>${typeBadge}</td>
       <td>${esc(l.quantity)} ${esc(l.unit)}</td>
       <td class="trend-up">${prix}</td>
-      <td class="td-muted">${esc(l.location||'—')}</td>
+      <td class="td-muted">${esc(l.location||'-')}</td>
       <td class="td-muted" style="font-size:11px">${esc(l.seller_name||'#'+l.seller_id)}</td>
       <td style="text-align:center">${l._interests||0}</td>
       <td>${statusBadge}</td>
@@ -3748,7 +3784,7 @@ async function loadReglesPage(){
     document.getElementById('regleCultureFilter').innerHTML='<option value="">Toutes les cultures</option>'+cultureSet.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('');
     filteredRegles=[...allRegles];reglesCurrentPage=1;renderReglesTable();
   }catch(e){
-    document.getElementById('reglesTableBody').innerHTML='<tr><td colspan="5" class="td-muted" style="text-align:center;padding:20px">Table diagnostic_rules non disponible — '+esc(e.message)+'</td></tr>';
+    document.getElementById('reglesTableBody').innerHTML='<tr><td colspan="5" class="td-muted" style="text-align:center;padding:20px">Table diagnostic_rules non disponible - '+esc(e.message)+'</td></tr>';
     ['rKpiTotal','rKpiCultures','rKpiHaute','rKpiMoyenne'].forEach(id=>{const el=document.getElementById(id);if(el){el.textContent='0';el.classList.remove('kpi-loading');}});
   }
   icon.classList.remove('spinning');
@@ -3767,7 +3803,7 @@ function renderReglesTable(){
   const start=(reglesCurrentPage-1)*REGLES_PER_PAGE;
   const page=filteredRegles.slice(start,start+REGLES_PER_PAGE);
   document.getElementById('reglesCountBadge').textContent=total;
-  document.getElementById('reglesCountText').textContent=`${start+1}–${Math.min(start+REGLES_PER_PAGE,total)} sur ${total}`;
+  document.getElementById('reglesCountText').textContent=`${start+1}-${Math.min(start+REGLES_PER_PAGE,total)} sur ${total}`;
   document.getElementById('reglesTableBody').innerHTML=page.map(r=>{
     const badge=r.urgency==='haute'?'badge-red':r.urgency==='moyenne'?'badge-amber':'badge-green';
     const urgLabel=r.urgency==='haute'?'🚨 Haute':r.urgency==='moyenne'?'⚠️ Moyenne':'✅ Basse';
@@ -3869,7 +3905,7 @@ async function loadAdminsPage(){
     renderAdminsTable();
   }catch(e){
     document.getElementById('adminsTableBody').innerHTML='<tr><td colspan="7" class="td-muted" style="text-align:center;padding:20px">Erreur : '+esc(e.message)+'</td></tr>';
-    ['aKpiTotal','aKpiActifs','aKpiViewers','aKpiSuper'].forEach(id=>{const el=document.getElementById(id);if(el){el.textContent='—';el.classList.remove('kpi-loading');}});
+    ['aKpiTotal','aKpiActifs','aKpiViewers','aKpiSuper'].forEach(id=>{const el=document.getElementById(id);if(el){el.textContent='-';el.classList.remove('kpi-loading');}});
   }
   icon.classList.remove('spinning');
 }
@@ -3882,14 +3918,14 @@ function renderAdminsTable(){
     const isSelf=a.id===currentUser?.id;
     return `<tr ${isSelf?'style="background:rgba(54,175,59,0.06)"':''}>
       <td><strong>${esc(a.username)}</strong>${isSelf?' <span class="badge badge-green" style="font-size:9px">Vous</span>':''}</td>
-      <td>${esc(a.full_name||'—')}</td>
+      <td>${esc(a.full_name||'-')}</td>
       <td>${roleBadge}</td>
-      <td class="td-muted">${esc(a.department||'—')}</td>
+      <td class="td-muted">${esc(a.department||'-')}</td>
       <td class="td-muted">${lastLogin}</td>
       <td>${statusBadge}</td>
       <td><div style="display:flex;gap:5px">
         <button onclick="editAdmin(${a.id})" class="btn-action">✏️</button>
-        ${!isSelf?`<button onclick="toggleAdminStatus(${a.id},${a.is_active})" class="btn-action" style="color:${a.is_active?'var(--amber)':'var(--vert2)'}" title="${a.is_active?'Désactiver':'Réactiver'}">${a.is_active?'⛔':'✅'}</button><button data-nom="${esc(a.username)}" onclick="deleteAdmin(${a.id},this.dataset.nom)" class="btn-action btn-danger">🗑</button>`:'<span class="td-muted" style="font-size:11px">—</span>'}
+        ${!isSelf?`<button onclick="toggleAdminStatus(${a.id},${a.is_active})" class="btn-action" style="color:${a.is_active?'var(--amber)':'var(--vert2)'}" title="${a.is_active?'Désactiver':'Réactiver'}">${a.is_active?'⛔':'✅'}</button><button data-nom="${esc(a.username)}" onclick="deleteAdmin(${a.id},this.dataset.nom)" class="btn-action btn-danger">🗑</button>`:'<span class="td-muted" style="font-size:11px">-</span>'}
       </div></td>
     </tr>`;
   }).join('')||'<tr><td colspan="7" class="td-muted" style="text-align:center;padding:20px">Aucun administrateur</td></tr>';
@@ -3971,7 +4007,7 @@ async function deleteAdmin(id,username){
 
 
 // ════════════════════════════════════════════════════════════════════
-// MISE À JOUR APP — app_config
+// MISE À JOUR APP - app_config
 // ════════════════════════════════════════════════════════════════════
 let currentAppConfig = null;
 
@@ -3982,11 +4018,11 @@ async function loadUpdatePage() {
     const data = await adminFetch('admin-app-update');
     currentAppConfig = data;
 
-    setKPI('upKpiLatest', data.latest_version_name || '—', 'upKpiLatestCode', 'Code : ' + data.latest_version_code);
+    setKPI('upKpiLatest', data.latest_version_name || '-', 'upKpiLatestCode', 'Code : ' + data.latest_version_code);
     setKPI('upKpiMin', 'v' + data.min_version_code, null, '');
     const d = data.updated_at
       ? new Date(data.updated_at).toLocaleDateString('fr-FR',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})
-      : '—';
+      : '-';
     setKPI('upKpiDate', d, null, '');
 
     document.getElementById('upFieldCode').value     = data.latest_version_code || '';
@@ -3999,15 +4035,15 @@ async function loadUpdatePage() {
       'latest_version_code : ' + data.latest_version_code + '\n' +
       'latest_version_name : ' + data.latest_version_name + '\n' +
       'min_version_code    : ' + data.min_version_code + '\n' +
-      'play_store_url      : ' + (data.play_store_url || '—') + '\n' +
-      'updated_at          : ' + (data.updated_at || '—');
+      'play_store_url      : ' + (data.play_store_url || '-') + '\n' +
+      'updated_at          : ' + (data.updated_at || '-');
 
     renderUpdatePreview();
   } catch(e) {
     document.getElementById('upCurrentConfig').textContent = 'Erreur : ' + e.message;
     ['upKpiLatest','upKpiMin','upKpiDate'].forEach(function(id) {
       var el = document.getElementById(id);
-      if (el) { el.textContent = '—'; el.classList.remove('kpi-loading'); }
+      if (el) { el.textContent = '-'; el.classList.remove('kpi-loading'); }
     });
   }
   if (icon) icon.classList.remove('spinning');
