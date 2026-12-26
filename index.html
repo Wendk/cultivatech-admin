@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" href="data:,">
 <title>CultivaTech Admin</title>
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" integrity="sha384-9nhczxUqK87bcKHh20fSQcTGD4qq5GhayNYSYWqwBkINBhOfQLg/P5HG5lF1urn4" crossorigin="anonymous"></script>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap');
 
@@ -204,6 +204,30 @@
   .toast-item.success{border-color:rgba(54,175,59,.3);background:rgba(54,175,59,.08)}
   .toast-item.error{border-color:rgba(224,82,82,.3);background:rgba(224,82,82,.08)}
   @keyframes slide-in{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:translateX(0)}}
+
+  /* Téléphone : le menu passe en haut et défile, les tableaux défilent dans leur carte */
+  @media (max-width:820px){
+    .sidebar{position:sticky;bottom:auto;width:100%;border-right:0;border-bottom:1px solid var(--border)}
+    .sidebar-header{display:none}
+    .sidebar-nav{display:flex;flex:none;overflow-x:auto;padding:0}
+    .nav-section{display:none}
+    .nav-item{white-space:nowrap;padding:13px 14px;border-left:0}
+    .sidebar-bottom{display:flex;align-items:center;gap:12px;padding:8px 14px}
+    .sidebar-user-info{margin:0;flex:1;min-width:0}
+    .session-timer{display:none}
+    .logout-btn{width:auto;margin:0!important}
+    .main{margin-left:0;padding:16px 14px}
+    .page-header,.users-table-header,.search-bar{flex-wrap:wrap;gap:10px}
+    .search-input{flex:1 1 100%;min-width:0}
+    .kpi-grid,.users-kpi-grid{grid-template-columns:1fr 1fr!important}
+    .charts-row,.tables-row,.users-charts-row{grid-template-columns:minmax(0,1fr)}
+    .kpi-card,.chart-card,.table-card,.users-table-card{min-width:0}
+    .table-card,.users-table-card{overflow-x:auto;padding:16px}
+    .users-table-card table{min-width:640px}
+    .modal{max-width:94vw;padding:20px}
+    .modal-row{flex-wrap:wrap}
+    .modal-field{flex:1 1 200px}
+  }
 </style>
 </head>
 <body>
@@ -297,8 +321,8 @@
         <div class="kpi-card red"><span class="kpi-icon">🔍</span><div class="kpi-value kpi-loading" id="kpiDiagnostics">—</div><div class="kpi-label">Diagnostics</div><div class="kpi-trend trend-neutral" id="kpiDiagnosticsSub"></div></div>
       </div>
       <div class="charts-row">
-        <div class="chart-card"><div class="chart-title">Revenus mensuels</div><div class="chart-sub">Formations PDF et analyses de sol (FCFA)</div><div class="chart-wrap"><canvas id="chartRevenue"></canvas></div></div>
-        <div class="chart-card"><div class="chart-title">Cultures les plus plantées</div><div class="chart-sub">Répartition des productions actives</div><div class="chart-wrap"><canvas id="chartCultures"></canvas></div></div>
+        <div class="chart-card"><div class="chart-title">Revenus mensuels</div><div class="chart-sub">Paiements Mobile Money validés (FCFA)</div><div class="chart-wrap"><canvas id="chartRevenue"></canvas></div></div>
+        <div class="chart-card"><div class="chart-title">Cultures les plus diagnostiquées</div><div class="chart-sub">Répartition des diagnostics enregistrés</div><div class="chart-wrap"><canvas id="chartCultures"></canvas></div></div>
       </div>
       <!-- Demandes de retrait des auteurs -->
       <div class="users-table-card" id="retraitsCard" style="display:none;margin-bottom:16px">
@@ -327,22 +351,9 @@
         <button class="refresh-btn" onclick="loadUsersPage()"><span class="spin" id="usersRefreshIcon">↻</span> Actualiser</button>
       </div>
       <div class="notif-panel">
-        <div class="panel-title">📣 Envoyer une notification push <span class="badge badge-blue">Supabase</span></div>
-        <div class="panel-sub">Insère un message dans la table <code style="background:var(--bg);padding:2px 6px;border-radius:4px;font-size:10px">notifications</code> — lu par l'app Android au prochain démarrage</div>
-        <div style="display:flex;gap:8px;margin-bottom:8px">
-          <input class="search-input" id="notifTitle" placeholder="Titre (ex: Alerte mildiou sur tomates)" style="flex:2"/>
-          <select class="filter-select" id="notifType">
-            <option value="info">ℹ️ Information</option>
-            <option value="alerte">⚠️ Alerte phyto</option>
-            <option value="promo">🎁 Promotion PDF</option>
-            <option value="meteo">🌦️ Météo agricole</option>
-          </select>
-        </div>
-        <textarea id="notifMessage" placeholder="Contenu du message..." style="width:100%;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:12px 16px;color:var(--text);font-size:13px;font-family:var(--font);outline:none;resize:vertical;min-height:70px;transition:border .2s"></textarea>
-        <div style="display:flex;gap:12px;align-items:center;margin-top:8px">
-          <button onclick="sendNotification()" style="background:var(--blue);border:none;border-radius:10px;padding:9px 20px;color:#fff;font-size:13px;font-weight:600;cursor:pointer;font-family:var(--font)">📤 Envoyer à tous</button>
-          <span id="notifStatus" style="font-size:12px;color:var(--muted)"></span>
-        </div>
+        <div class="panel-title">📣 Écrire aux agriculteurs</div>
+        <div class="panel-sub">Les messages passent par « Alertes &amp; diffusions » : ils arrivent dans la cloche de l'application, avec une notification push.</div>
+        <button class="export-btn" onclick="showPage('diffusions')">Ouvrir Alertes &amp; diffusions</button>
       </div>
       <div class="notif-panel">
         <div class="panel-title">🔐 Codes de réinitialisation <div style="display:flex;gap:8px;align-items:center"><span class="badge badge-red" id="resetCountBadge">0</span><button class="refresh-btn" onclick="loadResetCodes()" style="padding:5px 10px"><span class="spin" id="resetRefreshIcon">↻</span></button></div></div>
@@ -1344,8 +1355,7 @@ document.getElementById('sidebarRole').innerHTML = esc(currentAdmin.department |
     // Afficher infos dans sidebar
     const initials = (currentAdmin.full_name||currentAdmin.username||'A')[0].toUpperCase();
     document.getElementById('sidebarAvatar').textContent  = initials;
-    document.getElementById('sidebarUser').textContent    = esc(currentAdmin.full_name || currentAdmin.username);
-    document.getElementById('sidebarRole').textContent    = esc(currentAdmin.department || (currentUser.role === 'super_admin' ? 'Super Administrateur' : 'Administrateur'));
+    document.getElementById('sidebarUser').textContent    = currentAdmin.full_name || currentAdmin.username;
 
     // Appliquer les permissions à l'interface
     applyTablePermissions();
@@ -1406,6 +1416,7 @@ function startAutoRefresh() {
     const activePage = document.querySelector('.page.active')?.id;
     if      (activePage==='page-dashboard')    loadDashboard();
     else if (activePage==='page-users')        loadUsersPage();
+    else if (activePage==='page-paiements')    loadPaiementsPage();
     else if (activePage==='page-pdfs')         loadPdfsPage();
     else if (activePage==='page-boutiques')    loadBoutiquesPage();
     else if (activePage==='page-diagnostics')  loadDiagnosticsPage();
@@ -1493,6 +1504,10 @@ let chartRevenue=null, chartCultures=null;
 // KPI « Revenus » ignorait purement et simplement les analyses de sol vendues.
 let paiementsStats = null;
 
+function paiementsHorsPdf() {
+  return (paiementsStats?.par_type || []).filter(t => (t.cle || t.libelle) !== 'pdf' && t.libelle !== 'Documents PDF');
+}
+
 async function loadPaiementsStats() {
   try {
     return await adminFetch('get-paiements-stats');
@@ -1528,16 +1543,19 @@ async function loadKPIs() {
   document.getElementById('kpiUsersNew').innerHTML = `+${stats.users_new_this_month} ce mois`
   
   const revenuPdf    = stats.revenue_total   || 0
-  const revenuMobile = paiementsStats?.revenu_total || 0
+  // Un PDF payé par Mobile Money est déjà compté dans les achats de PDF :
+  // l'additionner ici le ferait apparaître deux fois.
+  const horsPdf      = paiementsHorsPdf()
+  const revenuMobile = horsPdf.reduce((s,t)=>s+t.montant,0)
   const ventesPdf    = stats.purchases_count || 0
-  const ventesMobile = paiementsStats?.ventes_total || 0
+  const ventesMobile = horsPdf.reduce((s,t)=>s+t.ventes,0)
 
   document.getElementById('kpiRevenue').textContent =
     (revenuPdf + revenuMobile).toLocaleString('fr-FR')
   // La ventilation s'affiche dès qu'il y a deux sources : un total consolidé
   // sans détail est invérifiable, et c'est la première question qu'on pose.
   document.getElementById('kpiRevenueSub').innerHTML = revenuMobile > 0
-    ? `${ventesPdf + ventesMobile} achats — dont ${revenuMobile.toLocaleString('fr-FR')} FCFA d'analyses`
+    ? `${ventesPdf + ventesMobile} achats — dont ${revenuMobile.toLocaleString('fr-FR')} FCFA hors PDF`
     : `${ventesPdf} achats`
   
   document.getElementById('kpiProductions').textContent = stats.productions_total || 0
@@ -1548,20 +1566,14 @@ async function loadKPIs() {
 }
 
 async function loadRevenueChart() {
-  const pdfs = await adminFetch('get-pdfs');
   const monthly={};
-  pdfs.forEach(p=>{
-    // Reconstruit une courbe approximative depuis les ventes
-    if(p._sales>0){const k=new Date().toISOString().slice(0,7);monthly[k]=(monthly[k]||0)+p._revenue;}
-  });
-  // Les paiements Mobile Money portent une vraie date : leur répartition
-  // mensuelle est exacte, là où celle des PDF est reconstituée faute de date
-  // de vente exploitable.
+  // Uniquement les paiements Mobile Money validés : eux seuls portent une vraie
+  // date. Les anciennes ventes de PDF tombaient toutes sur le mois en cours.
   Object.entries(paiementsStats?.mensuel || {}).forEach(([k,v])=>{monthly[k]=(monthly[k]||0)+v;});
   const labels=Object.keys(monthly).sort().slice(-6);
   const display=labels.map(k=>{const[y,m]=k.split('-');return new Date(y,m-1).toLocaleDateString('fr-FR',{month:'short',year:'2-digit'});});
   if(chartRevenue)chartRevenue.destroy();
-  chartRevenue=new Chart(document.getElementById('chartRevenue'),{type:'bar',data:{labels:display.length?display:['Ce mois'],datasets:[{data:labels.length?labels.map(k=>monthly[k]||0):[pdfs.reduce((s,p)=>s+p._revenue,0)],backgroundColor:'rgba(54,175,59,0.2)',borderColor:'#36AF3B',borderWidth:2,borderRadius:6,borderSkipped:false}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{grid:{color:'#2A3A2A'},ticks:{color:'#7A9A7A',font:{size:11}}},y:{grid:{color:'#2A3A2A'},ticks:{color:'#7A9A7A',font:{size:11}}}}}});
+  chartRevenue=new Chart(document.getElementById('chartRevenue'),{type:'bar',data:{labels:display.length?display:['Ce mois'],datasets:[{data:labels.length?labels.map(k=>monthly[k]||0):[0],backgroundColor:'rgba(54,175,59,0.2)',borderColor:'#36AF3B',borderWidth:2,borderRadius:6,borderSkipped:false}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{grid:{color:'#2A3A2A'},ticks:{color:'#7A9A7A',font:{size:11}}},y:{grid:{color:'#2A3A2A'},ticks:{color:'#7A9A7A',font:{size:11}}}}}});
 }
 
 async function loadCulturesChart() {
@@ -1626,7 +1638,7 @@ async function loadPartenairesPage() {
         <td>${esc(PART_ROLES[c.role] || c.role)}</td>
         <td class="td-muted" style="font-size:12px">${c.last_login ? new Date(c.last_login).toLocaleDateString('fr-FR') : 'jamais'}</td>
         <td>
-          <button class="export-btn" onclick="reinitialiserMotDePasse(${c.id}, '${esc(c.username)}')">🔑 Réinitialiser</button>
+          <button class="export-btn" data-nom="${esc(c.username)}" onclick="reinitialiserMotDePasse(${c.id}, this.dataset.nom)">🔑 Réinitialiser</button>
           ${c.is_active !== false
             ? `<button class="export-btn" onclick="basculerPartenaire('compte',${c.id},false)">Désactiver</button>`
             : `<button class="export-btn" onclick="basculerPartenaire('compte',${c.id},true)">Réactiver</button>`}
@@ -1991,6 +2003,7 @@ const PAY_OBJETS = {
   analyse_sol: 'Analyse de sol',
   pdf: 'Document PDF',
   marche: 'Mise en relation',
+  premium: 'Abonnement Premium',
 };
 
 const PAY_STATUTS = {
@@ -2020,7 +2033,7 @@ async function loadPaiementsPage() {
   setKPI('payKpiValide',  c.valide  || 0);
   setKPI('payKpiRejete',  c.rejete  || 0);
   setKPI('payKpiAffiches', paiementsAffiches.length);
-  document.getElementById('payKpiEncaisse').textContent = `${(c.encaisse || 0).toLocaleString('fr-FR')} FCFA encaissés`;
+  document.getElementById('payKpiEncaisse').textContent = `${(c.encaisse || 0).toLocaleString('fr-FR')} FCFA encaissés${c.frais ? `, dont ${c.frais.toLocaleString('fr-FR')} de frais` : ''}`;
   document.getElementById('payKpiAffichesSub').textContent = q ? `recherche « ${q} »` : 'sur ce filtre';
   document.getElementById('payCountBadge').textContent = paiementsAffiches.length;
 
@@ -2038,8 +2051,8 @@ async function loadPaiementsPage() {
       : `<span class="td-muted" style="font-size:12px">${esc(p.valide_par || '—')}${p.valide_le ? ' · ' + new Date(p.valide_le).toLocaleDateString('fr-FR') : ''}</span>`;
     return `<tr>
       <td>${recu.toLocaleDateString('fr-FR')}<br><span class="td-muted" style="font-size:11px">${recu.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}</span></td>
-      <td><strong>${(p.montant || 0).toLocaleString('fr-FR')}</strong> FCFA</td>
-      <td>${p.operateur === 'moov' ? 'Moov Money' : 'Orange Money'}</td>
+      <td><strong>${(p.montant || 0).toLocaleString('fr-FR')}</strong> FCFA${p.frais ? `<br><span class="td-muted" style="font-size:11px">frais ${p.frais.toLocaleString('fr-FR')} F</span>` : ''}</td>
+      <td>${({ orange: 'Orange Money', moov: 'Moov Money', telecel: 'Telecel Money' })[p.operateur] || esc(p.operateur)}${p.fournisseur ? `<br><span class="td-muted" style="font-size:11px">${p.fournisseur === 'manuel' ? 'Transfert manuel' : 'En ligne (YengaPay)'}</span>` : ''}</td>
       <td>${esc(p.numero_payeur || '—')}<br><span class="td-muted" style="font-size:11px">${esc(p.nom_utilisateur || ('#' + p.user_id))}</span></td>
       <td>${esc(PAY_OBJETS[p.objet_type] || p.objet_type)}</td>
       <td><span class="badge ${st.badge}">${st.libelle}</span>${p.motif_rejet ? `<br><span class="td-muted" style="font-size:11px">${esc(p.motif_rejet)}</span>` : ''}</td>
@@ -2050,6 +2063,9 @@ async function loadPaiementsPage() {
 
 async function validerPaiement(id) {
   const p = paiementsAffiches.find(x => x.id === id);
+  // YengaPay confirme seul : le valider à la main peut ouvrir un contenu impayé.
+  if (p?.fournisseur && p.fournisseur !== 'manuel' &&
+      !confirm('Ce paiement passe par YengaPay et se valide normalement tout seul. Ne continuez que si vous le voyez réussi dans votre espace YengaPay.')) return;
   // La confirmation rappelle le montant et le numéro : valider sans avoir
   // constaté le versement ouvre un contenu payant que personne n'a payé.
   if (!confirm(`Avez-vous bien reçu ${(p?.montant || 0).toLocaleString('fr-FR')} FCFA du ${p?.numero_payeur || '?'} sur le compte marchand ?`)) return;
@@ -2078,9 +2094,9 @@ function exportPaiementsCSV() {
   const entetes = ['id','date','montant','operateur','numero','client','achat','statut','valide_par','valide_le'];
   const lignes = paiementsAffiches.map(p => [
     p.id, p.created_at, p.montant, p.operateur, p.numero_payeur,
-    (p.nom_utilisateur || '').replace(/;/g, ','), p.objet_type, p.statut,
+    p.nom_utilisateur || '', p.objet_type, p.statut,
     p.valide_par || '', p.valide_le || '',
-  ].join(';'));
+  ].map(csvCell).join(';'));
   const csv = '﻿' + entetes.join(';') + '\n' + lignes.join('\n');
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
@@ -2161,7 +2177,7 @@ async function loadTableSources() {
 
   const lignes = [];
   if(ventesPdf>0||revenuPdf>0) lignes.push({libelle:'Formations PDF',ventes:ventesPdf,montant:revenuPdf});
-  (paiementsStats?.par_type||[]).forEach(t=>lignes.push({libelle:t.libelle,ventes:t.ventes,montant:t.montant}));
+  paiementsHorsPdf().forEach(t=>lignes.push({libelle:t.libelle,ventes:t.ventes,montant:t.montant}));
   lignes.sort((a,b)=>b.montant-a.montant);
 
   const total   = lignes.reduce((s,l)=>s+l.montant,0);
@@ -2186,7 +2202,7 @@ async function loadTableScores() {
   const users = stats.top_scores || []
   
   document.getElementById('tableScores').innerHTML = users.map(u => {
-    const pct = Math.min(100, (u.score_agricole || 0) / 10)
+    const pct = Math.min(100, (u.score_agricole || 0))
     const badge = u.statut_credit === 'Éligible crédit' ? 'badge-green' : 
                   u.statut_credit === 'À évaluer' ? 'badge-amber' : 'badge-red'
     return `<tr>
@@ -2211,23 +2227,6 @@ async function loadTableDiagnostics() {
       return `<tr><td>${esc(d.culture_name)}</td><td class="td-muted">${esc(m.length>24?m.slice(0,24)+'…':m)}</td><td><span class="badge ${badge}">${esc(d.urgency||'—')}</span></td></tr>`;
     }).join('')||'<tr><td colspan="3" class="td-muted">Aucun</td></tr>';
   } catch { document.getElementById('tableDiagnostics').innerHTML='<tr><td colspan="3" class="td-muted">Non disponible</td></tr>'; }
-}
-  // Exemple : avant de supprimer un PDF
-async function deletePdf(id, title) {
-  // ⭐ Vérification des droits
-  if (!canWriteTable('pdf_documents')) {
-    toast('Permission refusée - Vous ne pouvez pas supprimer des formations', 'error');
-    return;
-  }
-  
-  if (!confirm(`Supprimer "${title}" ?`)) return;
-  try {
-    await adminFetch('delete-pdf',{method:'POST',body:{id}});
-    await loadPdfsPage();
-    toast('Formation supprimée');
-  } catch(e) {
-    toast('Erreur : '+e.message,'error');
-  }
 }
 
 // ════════════════════════════════════════════════════════════════════
@@ -2297,7 +2296,7 @@ function renderUsersTable() {
   document.getElementById('usersCountText').textContent=`${start+1}–${Math.min(start+PER_PAGE,total)} sur ${total}`;
   document.getElementById('usersTableBody').innerHTML=page.map(u=>{
     const initials=`${(u.first_name||'?')[0]}${(u.last_name||'?')[0]}`.toUpperCase();
-    const pct=Math.min(100,(u.score_agricole||0)/10);
+    const pct=Math.min(100,(u.score_agricole||0));
     const badge=u.statut_credit==='Éligible crédit'?'badge-green':u.statut_credit==='À évaluer'?'badge-amber':'badge-red';
     const date=new Date(u.created_at).toLocaleDateString('fr-FR',{day:'2-digit',month:'short',year:'numeric'});
     const inactive=u.is_active===false?'opacity:.5':'';
@@ -2316,7 +2315,7 @@ function renderUsersTable() {
 function exportCSV() {
   const h=['Nom','Prénom','Téléphone','Score','Statut crédit','Inscrit le','Productions','Formations'];
   const r=filteredUsers.map(u=>[u.last_name,u.first_name,u.phone_number||'',u.score_agricole||0,u.statut_credit||'Insuffisant',new Date(u.created_at).toLocaleDateString('fr-FR'),u._prods||0,u._purchases||0]);
-  dlCSV([h,...r].map(x=>x.join(';')).join('\n'),'cultivatech_utilisateurs');
+  dlCSV([h,...r].map(x=>x.map(csvCell).join(';')).join('\n'),'cultivatech_utilisateurs');
 }
 
 // ════════════════════════════════════════════════════════════════════
@@ -2336,8 +2335,6 @@ function openUserModal(userId) {
   document.getElementById('modalStats').innerHTML=`
     <div class="stat-mini"><span>Productions lancées</span><span class="trend-up">${u._prods||0}</span></div>
     <div class="stat-mini"><span>Formations achetées</span><span style="color:var(--amber)">${u._purchases||0}</span></div>
-    <div class="stat-mini"><span>Points productions (×10)</span><span class="td-muted">${(u._prods||0)*10} pts</span></div>
-    <div class="stat-mini"><span>Points formations (×15)</span><span class="td-muted">${(u._purchases||0)*15} pts</span></div>
     <div class="stat-mini"><span><strong>Score total</strong></span><span class="trend-up"><strong>${u.score_agricole||0} pts</strong></span></div>`;
   const btn=document.getElementById('modalDisableBtn');
   if(currentModalUserActive){
@@ -2366,24 +2363,6 @@ async function toggleUserStatus() {
     renderUsersTable();
     toast(newStatus?'Compte réactivé':'Compte désactivé');
   } catch(e){statusEl.textContent='⚠️ Erreur : '+e.message;statusEl.style.color='var(--amber)';}
-}
-
-// ════════════════════════════════════════════════════════════════════
-// NOTIFICATIONS
-// ════════════════════════════════════════════════════════════════════
-async function sendNotification() {
-  const title=document.getElementById('notifTitle').value.trim();
-  const message=document.getElementById('notifMessage').value.trim();
-  const type=document.getElementById('notifType').value;
-  const statusEl=document.getElementById('notifStatus');
-  if(!title||!message){statusEl.textContent='⚠️ Titre et message obligatoires';return;}
-  statusEl.textContent='⏳ Envoi...';statusEl.style.color='var(--muted)';
-  try {
-    const notifResult = await adminFetch('send-notification', { method:'POST', body:{title,message,type} });
-    statusEl.textContent=`✅ Envoyée à ${notifResult.sent_to||allUsers.length} utilisateurs`;statusEl.style.color='var(--vert2)';
-    document.getElementById('notifTitle').value='';document.getElementById('notifMessage').value='';
-    toast('Notification envoyée avec succès');
-  } catch(e){statusEl.textContent='⚠️ Erreur : '+e.message;statusEl.style.color='var(--red)';}
 }
 
 // ════════════════════════════════════════════════════════════════════
@@ -2485,7 +2464,7 @@ function renderBoutiquesTable() {
       <td><div style="display:flex;gap:5px">
         <button onclick="editBoutique(${b.id})" class="btn-action">✏️</button>
         <button onclick="toggleVedette(${b.id},${b.is_featured})" class="btn-action" style="color:${b.is_featured?'var(--amber)':'var(--muted)'}">${b.is_featured?'★':'☆'}</button>
-        <button onclick="deleteBoutique(${b.id},'${esc(b.name).replace(/'/g,"&#39;")}')" class="btn-action btn-danger">🗑</button>
+        <button data-nom="${esc(b.name)}" onclick="deleteBoutique(${b.id},this.dataset.nom)" class="btn-action btn-danger">🗑</button>
       </div></td>
     </tr>`;
   }).join('')||'<tr><td colspan="7" class="td-muted" style="text-align:center;padding:20px">Aucune boutique trouvée</td></tr>';
@@ -2546,7 +2525,7 @@ async function deleteBoutique(id,name){
 function exportBoutiquesCSV(){
   const h=['Nom','Ville','Téléphone','Note','Vedette','Engrais','Semences','Phyto','Matériel','Latitude','Longitude'];
   const r=filteredBoutiques.map(b=>[b.name,b.city,b.phone_number||'',b.rating||0,b.is_featured?'Oui':'Non',b.engrais||'',b.semences||'',b.phytosanitaires||'',b.materiel||'',b.latitude||'',b.longitude||'']);
-  dlCSV([h,...r].map(x=>x.join(';')).join('\n'),'cultivatech_boutiques');
+  dlCSV([h,...r].map(x=>x.map(csvCell).join(';')).join('\n'),'cultivatech_boutiques');
 }
 
 // ════════════════════════════════════════════════════════════════════
@@ -2985,7 +2964,7 @@ function renderPdfsTable() {
             </button>
 
             <button
-              onclick="deletePdf(${p.id},'${esc(p.title).replace(/'/g, "&#39;")}')"
+              data-nom="${esc(p.title)}" onclick="deletePdf(${p.id},this.dataset.nom)"
               class="btn-action btn-danger"
             >
               🗑
@@ -3196,6 +3175,11 @@ async function savePdf() {
 
 async function deletePdf(id, title) {
 
+  if (!canWriteTable('pdf_documents')) {
+    toast('Permission refusée', 'error');
+    return;
+  }
+
   if (!confirm(`Supprimer "${title}" ?`))
     return;
 
@@ -3248,7 +3232,7 @@ function exportPdfsCSV() {
 
   dlCSV(
     [h, ...r]
-      .map(x => x.join(';'))
+      .map(x => x.map(csvCell).join(';'))
       .join('\n'),
 
     'cultivatech_pdfs'
@@ -3336,7 +3320,7 @@ function renderDiagTable(){
 function exportDiagCSV(){
   const h=['Culture','Variété','Symptômes','Maladie détectée','Urgence','Date'];
   const r=filteredDiags.map(d=>[d.culture_name,d.variety_name||'',d.symptom_text||'',d.rule_matched||'',d.urgency||'',new Date(d.created_at).toLocaleDateString('fr-FR')]);
-  dlCSV([h,...r].map(x=>x.join(';')).join('\n'),'cultivatech_diagnostics');
+  dlCSV([h,...r].map(x=>x.map(csvCell).join(';')).join('\n'),'cultivatech_diagnostics');
 }
 
 // ════════════════════════════════════════════════════════════════════
@@ -3395,7 +3379,7 @@ function renderWorkersTable(){
       <td>${dispoBadge}</td>
       <td><div style="display:flex;gap:5px">
         <button onclick="editWorker(${w.id})" class="btn-action">✏️</button>
-        <button onclick="deleteWorker(${w.id},'${esc(w.first_name+' '+w.last_name).replace(/'/g,"&#39;")}')" class="btn-action btn-danger">🗑</button>
+        <button data-nom="${esc(w.first_name+' '+w.last_name)}" onclick="deleteWorker(${w.id},this.dataset.nom)" class="btn-action btn-danger">🗑</button>
       </div></td>
     </tr>`;
   }).join('')||`<tr><td colspan="7" class="td-muted" style="text-align:center;padding:20px">Aucun ouvrier trouvé</td></tr>`;
@@ -3522,7 +3506,7 @@ async function uploadWorkerPhoto(file){
 function exportWorkersCSV(){
   const h=['Prénom','Nom','WhatsApp','Ville','Âge','Domaine','Contrat','Expérience (ans)','Disponible','Photo URL'];
   const r=filteredWorkers.map(w=>[w.first_name,w.last_name,w.whatsapp_number||w.phone_number||'',w.city||'',w.age||'',w.domain||'',w.contract_type||'',w.experience_years||0,w.available!==false?'Oui':'Non',w.photo_url||'']);
-  dlCSV([h,...r].map(x=>x.join(';')).join('\n'),'ouvriers');
+  dlCSV([h,...r].map(x=>x.map(csvCell).join(';')).join('\n'),'ouvriers');
 }
 
 // ════════════════════════════════════════════════════════════════════
@@ -3574,7 +3558,7 @@ function renderFormationsTable(){
     <td><div style="display:flex;gap:5px">
       <button onclick="editFormation(${f.id})" class="btn-action">✏️</button>
       <button onclick="toggleFormationActive(${f.id},${f.is_active})" class="btn-action" style="color:${f.is_active?'var(--vert2)':'var(--muted)'}">${f.is_active?'👁':'🚫'}</button>
-      <button onclick="deleteFormation(${f.id},'${esc(f.title).replace(/'/g,"&#39;")}')" class="btn-action btn-danger">🗑</button>
+      <button data-nom="${esc(f.title)}" onclick="deleteFormation(${f.id},this.dataset.nom)" class="btn-action btn-danger">🗑</button>
     </div></td>
   </tr>`).join('')||'<tr><td colspan="7" class="td-muted" style="text-align:center;padding:20px">Aucune formation</td></tr>';
   buildPagination('formationsPagination',total,FORMATIONS_PER_PAGE,formationsPage,n=>{formationsPage=n;renderFormationsTable();});
@@ -3648,6 +3632,14 @@ function buildPagination(containerId, total, perPage, currentP, onPage) {
   document.getElementById(containerId).innerHTML=pages;
 }
 
+// Un texte commençant par = + - @ serait exécuté comme formule par Excel, et un
+// point-virgule décalerait les colonnes. Les nombres et téléphones restent tels quels.
+function csvCell(v) {
+  let s = String(v ?? '');
+  if (/^[=+\-@\t\r]/.test(s) && !/^[+-]?[\d\s.,]+$/.test(s)) s = "'" + s;
+  return /[;"\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+}
+
 function dlCSV(csv, filename) {
   const blob=new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8;'});
   const a=document.createElement('a');
@@ -3704,18 +3696,18 @@ function renderMarcheTable(){
     const typeBadge=l.listing_type==='offer'?'<span class="badge badge-green">🌾 Offre</span>':'<span class="badge badge-amber">🛒 Besoin</span>';
     const statusBadge=l.is_available&&!l.is_deleted?'<span class="badge badge-green">Actif</span>':'<span class="badge badge-red">Inactif</span>';
     const date=new Date(l.created_at).toLocaleDateString('fr-FR',{day:'2-digit',month:'short'});
-    const prix=l.price_per_unit?`${Number(l.price_per_unit).toLocaleString('fr-FR')} F/${l.unit}`:'—';
+    const prix=l.price_per_unit?`${Number(l.price_per_unit).toLocaleString('fr-FR')} F/${esc(l.unit)}`:'—';
     return `<tr>
       <td><strong>${esc(l.culture_name)}</strong></td>
       <td>${typeBadge}</td>
-      <td>${l.quantity} ${esc(l.unit)}</td>
+      <td>${esc(l.quantity)} ${esc(l.unit)}</td>
       <td class="trend-up">${prix}</td>
       <td class="td-muted">${esc(l.location||'—')}</td>
       <td class="td-muted" style="font-size:11px">${esc(l.seller_name||'#'+l.seller_id)}</td>
       <td style="text-align:center">${l._interests||0}</td>
       <td>${statusBadge}</td>
       <td class="td-muted">${date}</td>
-      <td><button onclick="deleteMarche(${l.id},'${esc(l.culture_name).replace(/'/g,"\'")}')" class="btn-action btn-danger">🗑</button></td>
+      <td><button data-nom="${esc(l.culture_name)}" onclick="deleteMarche(${l.id},this.dataset.nom)" class="btn-action btn-danger">🗑</button></td>
     </tr>`;
   }).join('')||'<tr><td colspan="10" class="td-muted" style="text-align:center;padding:20px">Aucune annonce trouvée</td></tr>';
   buildPagination('marchePagination',total,MARCHE_PER_PAGE,marcheCurrentPage,n=>{marcheCurrentPage=n;renderMarcheTable();});
@@ -3732,7 +3724,7 @@ async function deleteMarche(id,culture){
 function exportMarcheCSV(){
   const h=['Culture','Type','Quantité','Unité','Prix/unité FCFA','Localité','Vendeur','Intérêts','Disponible','Date'];
   const r=filteredMarche.map(l=>[l.culture_name,l.listing_type==='offer'?'Offre':'Besoin',l.quantity,l.unit,l.price_per_unit||0,l.location||'',l.seller_name||l.seller_id,l._interests||0,l.is_available&&!l.is_deleted?'Oui':'Non',new Date(l.created_at).toLocaleDateString('fr-FR')]);
-  dlCSV([h,...r].map(x=>x.join(';')).join('\n'),'cultivatech_marche');
+  dlCSV([h,...r].map(x=>x.map(csvCell).join(';')).join('\n'),'cultivatech_marche');
 }
 
 // ════════════════════════════════════════════════════════════════════
@@ -3787,7 +3779,7 @@ function renderReglesTable(){
       <td><span class="badge ${badge}">${urgLabel}</span></td>
       <td><div style="display:flex;gap:5px">
         <button onclick="editRegle(${r.id})" class="btn-action">✏️</button>
-        <button onclick="deleteRegle(${r.id},'${esc(r.disease_name).replace(/'/g,"\'")}')" class="btn-action btn-danger">🗑</button>
+        <button data-nom="${esc(r.disease_name)}" onclick="deleteRegle(${r.id},this.dataset.nom)" class="btn-action btn-danger">🗑</button>
       </div></td>
     </tr>`;
   }).join('')||'<tr><td colspan="5" class="td-muted" style="text-align:center;padding:20px">Aucune règle trouvée</td></tr>';
@@ -3897,7 +3889,7 @@ function renderAdminsTable(){
       <td>${statusBadge}</td>
       <td><div style="display:flex;gap:5px">
         <button onclick="editAdmin(${a.id})" class="btn-action">✏️</button>
-        ${!isSelf?`<button onclick="toggleAdminStatus(${a.id},${a.is_active})" class="btn-action" style="color:${a.is_active?'var(--amber)':'var(--vert2)'}" title="${a.is_active?'Désactiver':'Réactiver'}">${a.is_active?'⛔':'✅'}</button><button onclick="deleteAdmin(${a.id},'${esc(a.username).replace(/'/g,"\'")}')" class="btn-action btn-danger">🗑</button>`:'<span class="td-muted" style="font-size:11px">—</span>'}
+        ${!isSelf?`<button onclick="toggleAdminStatus(${a.id},${a.is_active})" class="btn-action" style="color:${a.is_active?'var(--amber)':'var(--vert2)'}" title="${a.is_active?'Désactiver':'Réactiver'}">${a.is_active?'⛔':'✅'}</button><button data-nom="${esc(a.username)}" onclick="deleteAdmin(${a.id},this.dataset.nom)" class="btn-action btn-danger">🗑</button>`:'<span class="td-muted" style="font-size:11px">—</span>'}
       </div></td>
     </tr>`;
   }).join('')||'<tr><td colspan="7" class="td-muted" style="text-align:center;padding:20px">Aucun administrateur</td></tr>';
@@ -3949,9 +3941,10 @@ async function saveAdmin(){
     full_name:document.getElementById('aFieldFullName').value.trim(),
     department:document.getElementById('aFieldDepartment').value.trim(),
     role:document.getElementById('aFieldRole').value,
-    table_permissions:{read:readPerms,write:writePerms},
-    is_active:true
+    table_permissions:{read:readPerms,write:writePerms}
   };
+  // Seulement à la création : modifier un admin désactivé le réactivait.
+  if(!editingAdminId) body.is_active=true;
   const pwd=document.getElementById('aFieldPassword').value;
   if(pwd) body.password=pwd;
   if(editingAdminId) body.id=editingAdminId;
