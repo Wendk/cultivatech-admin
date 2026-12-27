@@ -441,6 +441,18 @@
         </div>
         <table><thead><tr><th>Programme</th><th>Code</th><th>Bénéficiaires</th><th>État</th></tr></thead><tbody id="prjTableBody"><tr><td colspan="4" class="td-muted">Chargement...</td></tr></tbody></table>
       </div>
+
+      <div class="users-table-card" id="carteAgents" style="margin-top:16px;display:none">
+        <div class="users-table-header"><div class="table-title" style="margin-bottom:0">4. Créer un agent de terrain</div><div class="users-count">Il se connecte à l'application CultivaTech Agent</div></div>
+        <div style="padding:16px;display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end">
+          <label style="font-size:12px;color:#7A9A7A">Nom complet<br><input type="text" id="agtNom" class="search-input" style="width:200px;margin-top:4px" placeholder="Awa Kaboré"></label>
+          <label style="font-size:12px;color:#7A9A7A">Téléphone<br><input type="tel" id="agtTel" class="search-input" style="width:150px;margin-top:4px" placeholder="8 chiffres"></label>
+          <label style="font-size:12px;color:#7A9A7A">Organisation<br><select class="filter-select" id="agtOrg" style="width:220px;margin-top:4px"></select></label>
+          <label style="font-size:12px;color:#7A9A7A">Province (obligatoire pour l'État)<br><select class="filter-select" id="agtProvince" style="width:220px;margin-top:4px"><option value="">Toutes (ONG seulement)</option><optgroup label="Bankui"><option>Balé</option><option>Banwa</option><option>Mouhoun</option></optgroup><optgroup label="Djôrô"><option>Bougouriba</option><option>Ioba</option><option>Noumbiel</option><option>Poni</option></optgroup><optgroup label="Goulmou"><option>Gourma</option><option>Kompienga</option></optgroup><optgroup label="Guiriko"><option>Houet</option><option>Kénédougou</option><option>Tuy</option></optgroup><optgroup label="Kadiogo"><option>Kadiogo</option></optgroup><optgroup label="Kuilsé"><option>Bam</option><option>Namentenga</option><option>Sandbondtenga</option></optgroup><optgroup label="Liptako"><option>Oudalan</option><option>Séno</option><option>Yagha</option></optgroup><optgroup label="Nakambé"><option>Boulgou</option><option>Koulpélogo</option><option>Kouritenga</option></optgroup><optgroup label="Nando"><option>Boulkiemdé</option><option>Sanguié</option><option>Sissili</option><option>Ziro</option></optgroup><optgroup label="Nazinon"><option>Bazèga</option><option>Nahouri</option><option>Zoundwéogo</option></optgroup><optgroup label="Oubri"><option>Bassitenga</option><option>Ganzourgou</option><option>Kourwéogo</option></optgroup><optgroup label="Sirba"><option>Gnagna</option><option>Komondjari</option></optgroup><optgroup label="Soum"><option>Djelgodji</option><option>Karo-Peli</option></optgroup><optgroup label="Sourou"><option>Kossin</option><option>Nayala</option><option>Sourou</option></optgroup><optgroup label="Tannounyan"><option>Comoé</option><option>Léraba</option></optgroup><optgroup label="Tapoa"><option>Gobnangou</option><option>Dyamongou</option></optgroup><optgroup label="Yaadga"><option>Loroum</option><option>Passoré</option><option>Yatenga</option><option>Zondoma</option></optgroup></select></label>
+          <button class="export-btn" onclick="creerAgent()">Créer l'agent</button>
+        </div>
+        <table><thead><tr><th>Agent</th><th>Organisation</th><th>Province</th><th>Producteurs suivis</th><th>Dernière connexion</th><th>Actions</th></tr></thead><tbody id="agtTableBody"></tbody></table>
+      </div>
     </div>
 
     <div class="page" id="page-parcelles">
@@ -1688,6 +1700,57 @@ async function loadPartenairesPage() {
           : `<span class="badge badge-red">Clôturé</span> <button class="export-btn" onclick="basculerPartenaire('projet',${p.id},true)">Rouvrir</button>`}</td>
       </tr>`).join('')
     : '<tr><td colspan="4" class="td-muted">Aucun programme</td></tr>';
+
+  // Absents tant que la base et la fonction serveur ne sont pas à jour.
+  document.getElementById('carteAgents').style.display = d.agents ? '' : 'none';
+  if (!d.agents) return;
+  document.getElementById('agtOrg').innerHTML = d.organisations
+    .filter(o => o.is_active !== false && (o.type === 'etat' || o.type === 'ong'))
+    .map(o => `<option value="${o.id}">${esc(o.nom)}</option>`).join('');
+  document.getElementById('agtTableBody').innerHTML = d.agents.length
+    ? d.agents.map(a => `<tr>
+        <td><strong>${esc(a.nom)}</strong><br><span class="td-muted" style="font-size:11px">${esc(a.telephone)}</span></td>
+        <td>${esc(a.organisation || '-')}</td>
+        <td>${esc(a.province || 'Toutes')}</td>
+        <td>${Number(a.suivis) || 0}</td>
+        <td class="td-muted" style="font-size:12px">${a.derniere_connexion ? new Date(a.derniere_connexion).toLocaleDateString('fr-FR') : 'jamais'}</td>
+        <td>
+          <button class="export-btn" data-nom="${esc(a.nom)}" onclick="motDePasseAgent(${Number(a.id)}, this.dataset.nom)">Nouveau mot de passe</button>
+          <button class="export-btn" data-nom="${esc(a.nom)}" onclick="basculerAgent(${Number(a.id)}, this.dataset.nom, ${!a.actif})">${a.actif ? 'Désactiver' : 'Réactiver'}</button>
+        </td>
+      </tr>`).join('')
+    : '<tr><td colspan="6" class="td-muted">Aucun agent</td></tr>';
+}
+
+async function creerAgent() {
+  const val = id => document.getElementById(id).value.trim();
+  const nom = val('agtNom'), telephone = val('agtTel');
+  if (!nom || telephone.replace(/\D/g, '').length < 8) { toast('Indiquez le nom et un téléphone à 8 chiffres', 'error'); return; }
+  try {
+    const r = await adminFetch('admin-partenaires', { method: 'POST', body: {
+      type: 'agent', nom, telephone, organisation_id: Number(val('agtOrg')), province: val('agtProvince'),
+    }});
+    prompt("Agent créé. Transmettez ce mot de passe provisoire, il ne pourra plus être relu. L'agent devra le changer à la première connexion :", r.mot_de_passe);
+    ['agtNom', 'agtTel'].forEach(id => { document.getElementById(id).value = ''; });
+    await loadPartenairesPage();
+  } catch(e) { toast(e.message, 'error'); }
+}
+
+async function motDePasseAgent(id, nom) {
+  if (!confirm(`Nouveau mot de passe pour ${nom} ? L'ancien cessera tout de suite de fonctionner.`)) return;
+  try {
+    const r = await adminFetch('admin-partenaires', { method: 'PATCH', body: { type: 'agent', id, motdepasse: true } });
+    prompt(`Mot de passe provisoire pour ${nom}, il ne pourra plus être relu :`, r.mot_de_passe);
+  } catch(e) { toast(e.message, 'error'); }
+}
+
+async function basculerAgent(id, nom, actif) {
+  if (!actif && !confirm(`Désactiver ${nom} ? Il perdra l'accès à tous ses producteurs.`)) return;
+  try {
+    await adminFetch('admin-partenaires', { method: 'PATCH', body: { type: 'agent', id, actif } });
+    toast(actif ? 'Agent réactivé' : 'Agent désactivé');
+    await loadPartenairesPage();
+  } catch(e) { toast(e.message, 'error'); }
 }
 
 async function creerOrganisation() {
