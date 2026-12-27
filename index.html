@@ -419,7 +419,7 @@
           <label style="font-size:12px;color:#7A9A7A">Identifiant<br><input type="text" id="cptUser" class="search-input" style="width:180px;margin-top:4px" placeholder="terreverte"></label>
           <label style="font-size:12px;color:#7A9A7A">Nom affiché<br><input type="text" id="cptNom" class="search-input" style="width:200px;margin-top:4px" placeholder="Awa Kaboré"></label>
           <label style="font-size:12px;color:#7A9A7A">Organisation<br><select class="filter-select" id="cptOrg" style="width:220px;margin-top:4px"></select></label>
-          <label style="font-size:12px;color:#7A9A7A">Région<br><input type="text" id="cptRegion" class="search-input" style="width:170px;margin-top:4px" placeholder="National"></label>
+          <label style="font-size:12px;color:#7A9A7A">Région<br><input type="text" id="cptRegion" list="regionsBF" class="search-input" style="width:170px;margin-top:4px" placeholder="National"><datalist id="regionsBF"><option value="Bankui"><option value="Djôrô"><option value="Goulmou"><option value="Guiriko"><option value="Kadiogo"><option value="Kuilsé"><option value="Liptako"><option value="Nakambé"><option value="Nando"><option value="Nazinon"><option value="Oubri"><option value="Sirba"><option value="Soum"><option value="Sourou"><option value="Tannounyan"><option value="Tapoa"><option value="Yaadga"></datalist></label>
           <label style="font-size:12px;color:#7A9A7A">Tableau de bord<br>
             <select class="filter-select" id="cptRole" style="width:170px;margin-top:4px">
               <option value="ong">ONG</option><option value="microfinance">Microfinance</option><option value="etat">Ministère</option>
@@ -523,7 +523,7 @@
               <option value="info">Information</option>
             </select></label>
           <label style="font-size:12px;color:#7A9A7A">Région ciblée<br>
-            <input type="text" id="difRegion" class="search-input" style="width:190px;margin-top:4px" placeholder="vide = tout le pays"></label>
+            <select id="difRegion" class="filter-select" style="width:220px;margin-top:4px"><option value="">Tout le pays</option><option value="Bankui">Bankui (Dédougou)</option><option value="Djôrô">Djôrô (Gaoua)</option><option value="Goulmou">Goulmou (Fada N&#39;Gourma)</option><option value="Guiriko">Guiriko (Bobo-Dioulasso)</option><option value="Kadiogo">Kadiogo (Ouagadougou)</option><option value="Kuilsé">Kuilsé (Kaya)</option><option value="Liptako">Liptako (Dori)</option><option value="Nakambé">Nakambé (Tenkodogo)</option><option value="Nando">Nando (Koudougou)</option><option value="Nazinon">Nazinon (Manga)</option><option value="Oubri">Oubri (Ziniaré)</option><option value="Sirba">Sirba (Bogandé)</option><option value="Soum">Soum (Djibo)</option><option value="Sourou">Sourou (Tougan)</option><option value="Tannounyan">Tannounyan (Banfora)</option><option value="Tapoa">Tapoa (Diapaga)</option><option value="Yaadga">Yaadga (Ouahigouya)</option></select></label>
           <label style="font-size:12px;color:#7A9A7A">Culture ciblée<br>
             <input type="text" id="difCulture" class="search-input" style="width:170px;margin-top:4px" placeholder="vide = toutes"></label>
           <label style="font-size:12px;color:#7A9A7A">Retirer le<br>
